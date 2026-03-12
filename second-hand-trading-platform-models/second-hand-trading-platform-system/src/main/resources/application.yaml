@@ -1,0 +1,85 @@
+server:
+  port: 9201
+  address: 0.0.0.0  # 绑定所有网卡地址，允许局域网访问
+
+spring:
+  application:
+    name: second-hand-trading-platform-system
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/second_hand_trading_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池配置
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+  # Redis 核心配置
+  data:
+    redis:
+      # 本地 Redis 地址（默认 127.0.0.1）
+      # Redis 默认端口
+      port: 6379
+      # 无密码则留空或不配置
+      password:
+      # 选择使用的数据库（Redis 默认有 16 个库，编号 0-15）
+      database: 0
+      # 连接超时时间
+      timeout: 10000ms
+      # Lettuce 连接池配置（提升性能，可选但推荐）
+      lettuce:
+        pool:
+          # 最大活跃连接数
+          max-active: 8
+          # 最大空闲连接数
+          max-idle: 8
+          # 最小空闲连接数
+          min-idle: 0
+          # 最大等待连接时间（-1 表示无限制）
+          max-wait: -1ms
+  cloud:
+    nacos:
+      discovery:
+        namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
+        server-addr: http://localhost:8848
+      config:
+        namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
+        server-addr: http://localhost:8848
+        file-extension: yaml
+        shared-configs: # 共享配置
+          - dataId: shared-log.yaml # 共享日志配置
+# MyBatis 配置
+mybatis:
+  # 映射文件路径（XML 方式）
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类别名包
+  type-aliases-package: com.example.entity
+  configuration:
+    # 驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 显示 SQL 日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志核心配置
+logging:
+  # 全局日志级别（默认 INFO，可根据需要调整）
+  level:
+    root: INFO
+    # 针对 com.zxj 包开启 DEBUG 级别
+    com.zxj: DEBUG
+  # 可选：指定日志输出格式（增强可读性）
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+  # 可选：指定日志文件输出路径（若需要持久化日志）
+  file:
+    name: logs/app.log
+
+
+zxj:
+  jwt:
+    token:
+      secret: tianwanggaidihu@123

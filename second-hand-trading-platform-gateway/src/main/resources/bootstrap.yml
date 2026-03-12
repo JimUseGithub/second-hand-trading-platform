@@ -1,0 +1,50 @@
+server:
+  port: 18080
+
+spring:
+  application:
+    name: second-hand-trading-platform-gateway
+  profiles:
+    active: local
+  cloud:
+    nacos:
+      discovery:
+        namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
+        server-addr: http://localhost:8848
+      config:
+        namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
+        server-addr: http://localhost:8848
+        file-extension: yaml
+        shared-configs: # 共享配置
+          - dataId: shared-log.yaml # 共享日志配置
+    gateway:
+      routes:
+        - id: system-service-route          # 路由 ID，唯一标识
+          uri: lb://second-hand-trading-platform-system  # 目标服务（LB 负载均衡）
+          predicates:
+            - Path=/api/system/**         # 匹配路径模式
+          filters:
+            - StripPrefix=2
+
+zxj:
+  jwt:
+    token:
+      secret: tianwanggaidihu@123
+  security:
+    ignore:
+      whites:
+        - /api/auth/login          # 登录接口放行
+        - /api/auth/register       # 注册接口放行
+        - /api/auth/captcha        # 验证码接口放行
+        - /api/product/list        # 商品列表接口放行
+        - /api/product/detail/**   # 商品详情接口放行
+        - /api/category/**         # 分类接口全部放行
+        - /api/banner/list         # 轮播图接口放行
+        - /hello                   # 测试接口放行
+        - /actuator/**             # 健康检查接口放行
+        - /swagger-resources/**    # Swagger 文档资源放行
+        - /v3/api-docs/**          # OpenAPI 文档资源放行
+        - /webjars/**              # WebJars 静态资源放行
+        - /**
+
+

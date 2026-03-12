@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.zxj</groupId>
+    <artifactId>second-hand-trading-platform</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>second-hand-trading-platform-models</module>
+        <module>second-hand-trading-platform-common</module>
+        <module>second-hand-trading-platform-gateway</module>
+    </modules>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.0.1</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <spring-boot.version>3.0.1</spring-boot.version>
+        <spring-cloud-alibaba.version>2022.0.0.0-RC2</spring-cloud-alibaba.version>
+        <spring-cloud.version>2022.0.0</spring-cloud.version>
+        <mybatis-plus.version>3.5.9</mybatis-plus.version>
+        <mybatis-plus-jsqlparser.version>3.5.9</mybatis-plus-jsqlparser.version>
+        <mysql.version>8.0.23</mysql.version>
+        <springdoc-openapi.version>2.2.0</springdoc-openapi.version>
+        <jakarta.xml.bind.version>4.0.2</jakarta.xml.bind.version>
+        <jaxb-runtime.version>4.0.5</jaxb-runtime.version>
+        <hutool-all.version>5.8.16</hutool-all.version>
+        <jjwt.version>0.9.1</jjwt.version>
+        <jaxb-api.version>2.4.0-b180830.0359</jaxb-api.version>
+        <fastjson2.version>2.0.43</fastjson2.version>
+        <pagehelper.boot.version>2.0.0</pagehelper.boot.version>
+        <dysmsapi20170525.version>3.0.0</dysmsapi20170525.version>
+        <xxl-job.version>2.4.0</xxl-job.version>
+        <transmittable-thread-local.version>2.14.4</transmittable-thread-local.version>
+        <javax-activation.version>1.1.1</javax-activation.version>
+        <aliyun-oss.version>3.17.4</aliyun-oss.version>
+        <docker-java.version>3.3.4</docker-java.version>
+
+        <second-hand-trading-platform-common-core.version>1.0-SNAPSHOT</second-hand-trading-platform-common-core.version>
+        <second-hand-trading-platform-common-swagger.version>1.0-SNAPSHOT</second-hand-trading-platform-common-swagger.version>
+        <second-hand-trading-platform-common-security.version>1.0-SNAPSHOT</second-hand-trading-platform-common-security.version>
+        <second-hand-trading-platform-common-redis.version>1.0-SNAPSHOT</second-hand-trading-platform-common-redis.version>
+        <second-hand-trading-platform-common-mybatis.version>1.0-SNAPSHOT</second-hand-trading-platform-common-mybatis.version>
+    </properties>
+
+    <dependencies>
+        <!-- bootstrap 启动器, 读取bootstrap文件 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-bootstrap</artifactId>
+        </dependency>
+
+        <!--lombok 简化代码提高开发效率-->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!--hutool 工具包-->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>${hutool-all.version}</version>
+        </dependency>
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <!--second-hand-trading-platform-common-core 模块-->
+            <dependency>
+                <groupId>com.zxj</groupId>
+                <artifactId>second-hand-trading-platform-common-core</artifactId>
+                <version>${second-hand-trading-platform-common-core.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.zxj</groupId>
+                <artifactId>second-hand-trading-platform-common-swagger</artifactId>
+                <version>${second-hand-trading-platform-common-swagger.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.zxj</groupId>
+                <artifactId>second-hand-trading-platform-common-security</artifactId>
+                <version>${second-hand-trading-platform-common-security.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.zxj</groupId>
+                <artifactId>second-hand-trading-platform-common-redis</artifactId>
+                <version>${second-hand-trading-platform-common-redis.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.zxj</groupId>
+                <artifactId>second-hand-trading-platform-common-mybatis</artifactId>
+                <version>${second-hand-trading-platform-common-mybatis.version}</version>
+            </dependency>
+
+            <!-- SpringCloud Alibaba 微服务 -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- SpringCloud 微服务 -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- SpringBoot 依赖配置 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+
+            <!-- mybatis-plus -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-plus.version}</version>
+            </dependency>
+
+            <!-- MyBatisPlus 分页插件依赖 jsqlparser -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatis-plus-jsqlparser.version}</version>
+            </dependency>
+
+            <!-- 数据库驱动包管理 -->
+            <dependency>
+                <groupId>mysql</groupId>
+                <artifactId>mysql-connector-java</artifactId>
+                <version>${mysql.version}</version>
+            </dependency>
+
+
+            <!--接口文档-->
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>${springdoc-openapi.version}</version>
+            </dependency>
+
+
+            <!--添加下面两个依赖，swagger3报错解决-->
+            <!--用于将Java对象映射到XML数据以及从XML数据反序列化回Java对象-->
+            <dependency>
+                <groupId>jakarta.xml.bind</groupId>
+                <artifactId>jakarta.xml.bind-api</artifactId>
+                <version>${jakarta.xml.bind.version}</version>
+            </dependency>
+            <!--这个依赖提供了JAXB API的实现，包括必要的类和方法来执行实际的XML绑定操作。-->
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>${jaxb-runtime.version}</version>
+            </dependency>
+
+            <!--JWT生成解析-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <!--XML处理API-->
+            <dependency>
+                <groupId>javax.xml.bind</groupId>
+                <artifactId>jaxb-api</artifactId>
+                <version>${jaxb-api.version}</version>
+            </dependency>
+
+            <!-- Alibaba Fastjson -->
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson2.version}</version>
+            </dependency>
+
+            <!--MyBatis 分页插件-->
+            <dependency>
+                <groupId>com.github.pagehelper</groupId>
+                <artifactId>pagehelper-spring-boot-starter</artifactId>
+                <version>${pagehelper.boot.version}</version>
+            </dependency>
+
+            <!--阿里云短信服务-->
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>dysmsapi20170525</artifactId>
+                <version>${dysmsapi20170525.version}</version>
+            </dependency>
+
+            <!-- xxl-job-core -->
+            <dependency>
+                <groupId>com.xuxueli</groupId>
+                <artifactId>xxl-job-core</artifactId>
+                <version>${xxl-job.version}</version>
+            </dependency>
+
+            <!--transmittable-thread-local 存储线程副本-->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>transmittable-thread-local</artifactId>
+                <version>${transmittable-thread-local.version}</version>
+            </dependency>
+
+            <!--阿里云oss服务-->
+            <dependency>
+                <groupId>com.aliyun.oss</groupId>
+                <artifactId>aliyun-sdk-oss</artifactId>
+                <version>${aliyun-oss.version}</version>
+            </dependency>
+
+            <!-- 阿里云oss依赖包 -->
+            <dependency>
+                <groupId>javax.activation</groupId>
+                <artifactId>activation</artifactId>
+                <version>${javax-activation.version}</version>
+            </dependency>
+
+            <!--java 操作docker-->
+            <dependency>
+                <groupId>com.github.docker-java</groupId>
+                <artifactId>docker-java</artifactId>
+                <version>${docker-java.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>
