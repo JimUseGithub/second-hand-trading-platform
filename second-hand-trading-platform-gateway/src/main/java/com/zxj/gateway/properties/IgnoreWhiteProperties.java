@@ -17,7 +17,6 @@ import java.util.List;
 @RefreshScope
 @ConfigurationProperties(prefix = "zxj.security.ignore")
 @Slf4j
-//从nacos读取所有前缀为：security.ignore
 public class IgnoreWhiteProperties {
     /**
      * 放行白名单配置，网关不校验此处的白名单
