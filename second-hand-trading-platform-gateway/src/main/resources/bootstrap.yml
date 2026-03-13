@@ -21,17 +21,10 @@ spring:
           - dataId: gateway-whites.yaml       # 新增白名单配置
             refresh: true                     # 必须开启 refresh 才能监听变化
             group: DEFAULT_GROUP               # 如果 group 不是默认，请指定
-    gateway:
-      routes:
-        - id: system-service-route          # 路由 ID，唯一标识
-          uri: lb://second-hand-trading-platform-system  # 目标服务（LB 负载均衡）
-          predicates:
-            - Path=/api/system/**         # 匹配路径模式
-          filters:
-            - StripPrefix=2
-
-zxj:
-  jwt:
-    token:
-      secret: tianwanggaidihu@123
-
+          - dataId: shared-common.yaml
+            refresh: true                     # 必须开启 refresh 才能监听变化
+            group: DEFAULT_GROUP               # 如果 group 不是默认，请指定
+        extension-configs:
+          - data-id: gateway-router.yaml
+            group: DEFAULT_GROUP
+            refresh: true  # 开启自动刷新（必须）
