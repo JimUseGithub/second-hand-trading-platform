@@ -16,7 +16,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        log.info("oj-common-security 注册Token拦截器");
+        log.info("second-hand-trading-platform-common-security 注册Token拦截器");
         registry.addInterceptor(tokenInterceptor)
                 .excludePathPatterns("/**/login")
                 .addPathPatterns("/**");

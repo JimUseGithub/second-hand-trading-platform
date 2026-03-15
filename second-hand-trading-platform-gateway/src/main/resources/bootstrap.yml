@@ -1,5 +1,6 @@
 server:
   port: 18080
+  address: 0.0.0.0  # 绑定所有网卡地址，允许局域网访问
 
 spring:
   application:

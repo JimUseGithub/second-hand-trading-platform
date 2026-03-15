@@ -2,3 +2,4 @@ com.zxj.common.security.handler.GlobalExceptionHandler
 com.zxj.common.security.service.TokenService
 com.zxj.common.security.config.WebMvcConfig
 com.zxj.common.security.interceptor.TokenInterceptor
+com.zxj.common.security.config.CorsConfig
