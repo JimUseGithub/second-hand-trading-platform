@@ -11,10 +11,10 @@ spring:
     nacos:
       discovery:
         namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
-        server-addr: http://localhost:8848
+        server-addr: http://10.191.44.228:8848
       config:
         namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
-        server-addr: http://localhost:8848
+        server-addr: http://10.191.44.228:8848
         file-extension: yaml
         shared-configs: # 共享配置
           - dataId: shared-log.yaml          # 已有的共享日志配置
