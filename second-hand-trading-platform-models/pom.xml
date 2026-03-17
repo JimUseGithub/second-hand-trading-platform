@@ -13,6 +13,8 @@
     <artifactId>second-hand-trading-platform-models</artifactId>
     <modules>
         <module>second-hand-trading-platform-system</module>
+        <module>second-hand-trading-platform-user-center</module>
+        <module>second-hand-trading-platform-trade</module>
     </modules>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
