@@ -1,4 +1,5 @@
-package com.zxj.system.utils;
+package com.zxj.common.core.utils;
+
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 

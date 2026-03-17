@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.common.core.enums.UserIdentity;
+import com.zxj.common.core.utils.BCryptUtils;
 import com.zxj.common.security.exception.ServiceException;
 import com.zxj.common.security.service.TokenService;
 import com.zxj.usercenter.domain.user.dto.UserLoginDTO;
@@ -13,7 +14,6 @@ import com.zxj.usercenter.domain.user.entity.User;
 import com.zxj.usercenter.domain.user.vo.UserLoginVO;
 import com.zxj.usercenter.mapper.user.UserMapper;
 import com.zxj.usercenter.service.user.IUserService;
-import com.zxj.usercenter.utils.BCryptUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -108,4 +108,3 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         return token;
     }
 }
-
