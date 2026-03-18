@@ -1,8 +1,10 @@
 package com.zxj.usercenter.service.user.impl;
 
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zxj.common.core.contains.HttpConstants;
+import com.zxj.common.core.domain.cache.LoginUserCache;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.common.core.enums.UserIdentity;
 import com.zxj.common.core.utils.BCryptUtils;
@@ -11,6 +13,7 @@ import com.zxj.common.security.service.TokenService;
 import com.zxj.usercenter.domain.user.dto.UserLoginDTO;
 import com.zxj.usercenter.domain.user.dto.UserRegisterDTO;
 import com.zxj.usercenter.domain.user.entity.User;
+import com.zxj.usercenter.domain.user.vo.LoginUserVO;
 import com.zxj.usercenter.domain.user.vo.UserLoginVO;
 import com.zxj.usercenter.mapper.user.UserMapper;
 import com.zxj.usercenter.service.user.IUserService;
@@ -99,6 +102,17 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
     public boolean logout(String token) {
         token = removeTokenPrefix(token);
         return tokenService.deleteLoginUser(token, secret);
+    }
+
+    @Override
+    public LoginUserVO info(String token) {
+        token = removeTokenPrefix(token);
+        LoginUserCache loginUserCache = tokenService.getLoginUserCacheFromToken(token, secret);
+        if (loginUserCache == null) {
+            log.error("用户信息查询不到，token:{}", token);
+            throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
+        }
+        return BeanUtil.copyProperties(loginUserCache, LoginUserVO.class);
     }
 
     private static String removeTokenPrefix(String token) {

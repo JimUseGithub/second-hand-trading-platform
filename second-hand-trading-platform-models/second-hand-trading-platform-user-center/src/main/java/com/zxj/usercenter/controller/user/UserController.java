@@ -6,6 +6,7 @@ import com.zxj.common.core.domain.R;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.usercenter.domain.user.dto.UserLoginDTO;
 import com.zxj.usercenter.domain.user.dto.UserRegisterDTO;
+import com.zxj.usercenter.domain.user.vo.LoginUserVO;
 import com.zxj.usercenter.domain.user.vo.UserLoginVO;
 import com.zxj.usercenter.service.user.IUserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,12 +18,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user")
@@ -68,5 +64,16 @@ public class UserController extends BaseController {
     public R<Void> logout(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
         log.info("接收到用户退出登录请求");
         return toR(userService.logout(token));
+    }
+
+    @GetMapping("/info")
+    @Operation(summary = "从token中获取用户登录信息")
+    @Parameter(name = HttpConstants.AUTHENTICATION, description = "jwt token", required = true,  in = ParameterIn.HEADER)
+    @ApiResponse(responseCode = "1000", description = "操作成功")
+    @ApiResponse(responseCode = "2000", description = "服务繁忙请稍后重试")
+    @ApiResponse(responseCode = "3001", description = "未授权")
+    public R<LoginUserVO> info(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+        log.info("接收到获取用户信息请求, 请求参数：{}", token);
+        return R.ok(userService.info(token));
     }
 }

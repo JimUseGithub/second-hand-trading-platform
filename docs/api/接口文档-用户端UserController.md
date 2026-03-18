@@ -33,6 +33,7 @@
 - `code=3102`：用户不存在
 - `code=3103`：账号或密码错误
 - `code=3104`：您已被列入黑名单, 请联系管理员.
+- `code=3001`：未授权（登录失效或token无效）
 
 ## 3. 用户注册
 
@@ -49,9 +50,9 @@
 
 | 字段 | 类型 | 必填 | 规则 |
 |---|---|---:|---|
-| studentId | string | 是 | 正则：`\\d{10}`（10位数字） |
-| name | string | 是 | 正则：`[\\u4e00-\\u9fa5]{2,10}`（2-10个中文） |
-| password | string | 是 | 正则：`^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{6,20}$`（6-20位，且必须同时包含字母+数字） |
+| studentId | string | 是 | 不为空 |
+| name | string | 是 | 不为空 |
+| password | string | 是 | 不为空 |
 | confirmPassword | string | 是 | 不为空，且必须与 password 完全一致（Controller 内额外校验） |
 | email | string | 是 | 标准邮箱格式 |
 
@@ -97,12 +98,12 @@ curl -X POST "http://localhost:18080/api/friend/user/user/register" ^
 }
 ```
 
-- 参数格式不合法（DTO 校验失败，示例：学号不是10位数字）：
+- 参数格式不合法（DTO 校验失败，示例：邮箱格式不正确）：
 
 ```json
 {
   "code": 3002,
-  "msg": "学号格式不正确",
+  "msg": "邮箱格式不正确",
   "data": null
 }
 ```
@@ -122,7 +123,7 @@ curl -X POST "http://localhost:18080/api/friend/user/user/register" ^
 
 | 字段 | 类型 | 必填 | 规则 |
 |---|---|---:|---|
-| account | string | 是 | 学号（10位数字）或邮箱 |
+| account | string | 是 | 学号或邮箱 |
 | password | string | 是 | 不为空 |
 
 ### 4.3 请求示例
@@ -212,3 +213,61 @@ curl -X DELETE "http://localhost:18080/api/friend/user/user/logout" ^
 }
 ```
 
+## 6. 获取用户登录信息
+
+### 6.1 接口说明
+
+- 请求方法：GET
+- 请求路径：`/api/friend/user/user/info`
+- 鉴权：是（需要携带登录 token）
+
+### 6.2 请求头
+
+| Header | 必填 | 示例 |
+|---|---:|---|
+| Authorization | 是 | `Bearer eyJhbGciOiJIUzUxMiJ9.xxx.yyy` |
+
+### 6.3 响应数据（data 字段）
+
+响应类型：`R<LoginUserVO>`，字段来源：[LoginUserVO.java](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/domain/user/vo/LoginUserVO.java)
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| nickName | string | 昵称（登录时写入缓存） |
+| identity | number | 用户身份（普通用户） |
+| headImage | string | 头像URL（如未实现可为空） |
+| userKey | string | 本次登录生成的用户唯一key（用于缓存定位） |
+
+### 6.4 请求示例
+
+```bash
+curl -X GET "http://localhost:18080/api/friend/user/user/info" ^
+  -H "Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.xxx.yyy"
+```
+
+### 6.5 响应示例
+
+成功：
+
+```json
+{
+  "code": 1000,
+  "msg": "操作成功",
+  "data": {
+    "nickName": "张三",
+    "identity": 1,
+    "headImage": null,
+    "userKey": "d8d9f1f2-3b40-4a54-9c44-7fca7e0d3d1a"
+  }
+}
+```
+
+失败（未授权/登录失效）：
+
+```json
+{
+  "code": 3001,
+  "msg": "未授权",
+  "data": null
+}
+```
