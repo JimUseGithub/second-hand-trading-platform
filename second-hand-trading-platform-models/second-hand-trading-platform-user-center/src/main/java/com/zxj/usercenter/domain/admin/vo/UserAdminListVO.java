@@ -1,0 +1,26 @@
+package com.zxj.usercenter.domain.admin.vo;
+
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+public class UserAdminListVO {
+
+    private Long userId;
+
+    private String studentId;
+
+    private String name;
+
+    private String email;
+
+    private Integer status;
+
+    private Integer creditScore;
+
+    private Integer certificationStatus;
+
+    private LocalDateTime createTime;
+}
+

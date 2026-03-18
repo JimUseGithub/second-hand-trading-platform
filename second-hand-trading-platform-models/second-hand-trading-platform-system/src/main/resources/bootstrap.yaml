@@ -77,9 +77,6 @@ logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
-  # 可选：指定日志文件输出路径（若需要持久化日志）
-  file:
-    name: logs/app.log
 
 
 zxj:

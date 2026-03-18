@@ -37,7 +37,6 @@ spring:
         server-addr: http://10.191.44.228:8848
         file-extension: yaml
         shared-configs:
-          - dataId: shared-log.yaml
           - dataId: file-oss.yaml
             refresh: true                     # 必须开启 refresh 才能监听变化
             group: DEFAULT_GROUP
@@ -56,8 +55,6 @@ logging:
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
-  file:
-    name: logs/app.log
 
 zxj:
   jwt:
