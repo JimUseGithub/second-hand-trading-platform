@@ -51,6 +51,9 @@ spring:
         file-extension: yaml
         shared-configs: # 共享配置
           - dataId: shared-log.yaml # 共享日志配置
+          - dataId: file-oss.yaml
+            refresh: true                     # 必须开启 refresh 才能监听变化
+            group: DEFAULT_GROUP
 # MyBatis 配置
 mybatis:
   # 映射文件路径（XML 方式）

@@ -17,4 +17,11 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>com.zxj</groupId>
+            <artifactId>second-hand-trading-platform-common-file</artifactId>
+            <version>${second-hand-trading-platform-common-file.version}</version>
+        </dependency>
+    </dependencies>
 </project>

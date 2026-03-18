@@ -17,6 +17,7 @@
         <module>second-hand-trading-platform-common-security</module>
         <module>second-hand-trading-platform-common-redis</module>
         <module>second-hand-trading-platform-common-mybatis</module>
+        <module>second-hand-trading-platform-common-file</module>
     </modules>
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

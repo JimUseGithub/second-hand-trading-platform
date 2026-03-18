@@ -50,6 +50,7 @@
         <second-hand-trading-platform-common-security.version>1.0-SNAPSHOT</second-hand-trading-platform-common-security.version>
         <second-hand-trading-platform-common-redis.version>1.0-SNAPSHOT</second-hand-trading-platform-common-redis.version>
         <second-hand-trading-platform-common-mybatis.version>1.0-SNAPSHOT</second-hand-trading-platform-common-mybatis.version>
+        <second-hand-trading-platform-common-file.version>1.0-SNAPSHOT</second-hand-trading-platform-common-file.version>
     </properties>
 
     <dependencies>
@@ -105,6 +106,12 @@
                 <groupId>com.zxj</groupId>
                 <artifactId>second-hand-trading-platform-common-mybatis</artifactId>
                 <version>${second-hand-trading-platform-common-mybatis.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.zxj</groupId>
+                <artifactId>second-hand-trading-platform-common-file</artifactId>
+                <version>${second-hand-trading-platform-common-file.version}</version>
             </dependency>
 
             <!-- SpringCloud Alibaba 微服务 -->

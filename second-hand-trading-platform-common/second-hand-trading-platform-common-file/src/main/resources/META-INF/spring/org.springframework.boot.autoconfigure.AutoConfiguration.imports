@@ -1,0 +1,3 @@
+com.zxj.common.file.config.OSSConfig
+com.zxj.common.file.service.OSSService
+com.zxj.common.file.config.OSSProperties

@@ -38,6 +38,9 @@ spring:
         file-extension: yaml
         shared-configs:
           - dataId: shared-log.yaml
+          - dataId: file-oss.yaml
+            refresh: true                     # 必须开启 refresh 才能监听变化
+            group: DEFAULT_GROUP
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
