@@ -19,8 +19,11 @@ import com.zxj.usercenter.mapper.user.UserCertificationMapper;
 import com.zxj.usercenter.mapper.user.UserMapper;
 import com.zxj.usercenter.service.admin.IUserAdminService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -33,6 +36,9 @@ public class UserAdminServiceImpl implements IUserAdminService {
 
     private final UserMapper userMapper;
     private final UserCertificationMapper userCertificationMapper;
+
+    @Value("${zxj.trade.service.base-url:http://127.0.0.1:9203}")
+    private String tradeServiceBaseUrl;
 
     @Override
     public PageVO<UserAdminListVO> page(UserAdminQueryDTO queryDTO) {
@@ -101,13 +107,47 @@ public class UserAdminServiceImpl implements IUserAdminService {
         if (cert == null) {
             throw new ServiceException(ResultCode.FAILED_NOT_EXISTS);
         }
+        if (dto.getAuditStatus() == null || (dto.getAuditStatus() != 1 && dto.getAuditStatus() != 2)) {
+            throw new ServiceException(ResultCode.FAILED_PARAMS_VALIDATE);
+        }
+        Integer currentStatus = cert.getAuditStatus();
+        Integer targetStatus = dto.getAuditStatus();
+
+        if (currentStatus != null && currentStatus == 1) {
+            if (targetStatus == 1) {
+                return true;
+            }
+            throw new ServiceException(ResultCode.FAILED_PARAMS_VALIDATE);
+        }
         if (dto.getAuditStatus() == 2 && StrUtil.isBlank(dto.getAuditReason())) {
             throw new ServiceException(ResultCode.FAILED_PARAMS_VALIDATE);
         }
 
-        cert.setAuditStatus(dto.getAuditStatus());
-        cert.setAuditReason(dto.getAuditReason());
+        cert.setAuditStatus(targetStatus);
+        cert.setAuditReason(targetStatus == 2 ? dto.getAuditReason() : null);
         cert.setAuditTime(LocalDateTime.now());
-        return userCertificationMapper.updateById(cert) > 0;
+        boolean updated = userCertificationMapper.updateById(cert) > 0;
+        if (!updated) {
+            return false;
+        }
+
+        if (targetStatus == 1 && (currentStatus == null || currentStatus != 1)) {
+            grantCertificationIntegral(dto.getUserId());
+        }
+
+        return true;
+    }
+
+    private void grantCertificationIntegral(Long userId) {
+        RestTemplate restTemplate = new RestTemplate();
+        String url = StrUtil.format("{}/inner/integral/certification/reward?userId={}", tradeServiceBaseUrl, userId);
+        try {
+            com.zxj.common.core.domain.R<?> resp = restTemplate.postForObject(url, null, com.zxj.common.core.domain.R.class);
+            if (resp == null || resp.getCode() != ResultCode.SUCCESS.getCode()) {
+                throw new ServiceException(ResultCode.ERROR);
+            }
+        } catch (RestClientException e) {
+            throw new ServiceException(ResultCode.ERROR);
+        }
     }
 }
