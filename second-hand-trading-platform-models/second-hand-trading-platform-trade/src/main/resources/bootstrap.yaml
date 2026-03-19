@@ -6,7 +6,7 @@ spring:
   application:
     name: trade-service
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/second_hand_trading_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://10.191.44.228:3306/second_hand_trading_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
     username: root
     password: root
     driver-class-name: com.mysql.cj.jdbc.Driver

@@ -131,7 +131,7 @@ public class UserAdminServiceImpl implements IUserAdminService {
             return false;
         }
 
-        if (targetStatus == 1 && (currentStatus == null || currentStatus != 1)) {
+        if (targetStatus == 1) {
             grantCertificationIntegral(dto.getUserId());
         }
 
