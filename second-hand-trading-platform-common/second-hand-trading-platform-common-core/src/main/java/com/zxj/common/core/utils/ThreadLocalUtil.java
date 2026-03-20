@@ -27,8 +27,16 @@ public class ThreadLocalUtil {
      * @param value 价值
      */
     public static void set(String key, Object value) {
-        Map<String, Object> map = getLocalMap();
-        map.put(key, value == null ? StrUtil.EMPTY : value);
+        if (StrUtil.isBlank(key)) {
+            return;
+        }
+        Map<String, Object> map = getLocalMapOrCreate();
+        if (value == null) {
+            // 对于 null：语义上等价于删除该 key
+            map.remove(key);
+            return;
+        }
+        map.put(key, value);
     }
 
     /**
@@ -39,8 +47,19 @@ public class ThreadLocalUtil {
      * @return {@link T }
      */
     public static <T> T get(String key, Class<T> clazz) {
-        Map<String, Object> map = getLocalMap();
-        return (T) map.getOrDefault(key, null);
+        if (StrUtil.isBlank(key) || clazz == null) {
+            return null;
+        }
+        Map<String, Object> map = THREAD_LOCAL.get();
+        if (map == null) {
+            // remove() 后不能“复活”一个空 Map
+            return null;
+        }
+        Object value = map.get(key);
+        if (value == null) {
+            return null;
+        }
+        return (T) value;
     }
 
     /**
@@ -49,6 +68,13 @@ public class ThreadLocalUtil {
      * @return {@link Map }<{@link String }, {@link Object }>
      */
     public static Map<String, Object> getLocalMap() {
+        return THREAD_LOCAL.get();
+    }
+
+    /**
+     * 获取或创建 map（仅用于 set 场景）。
+     */
+    private static Map<String, Object> getLocalMapOrCreate() {
         Map<String, Object> map = THREAD_LOCAL.get();
         if (map == null) {
             map = new ConcurrentHashMap<String, Object>();

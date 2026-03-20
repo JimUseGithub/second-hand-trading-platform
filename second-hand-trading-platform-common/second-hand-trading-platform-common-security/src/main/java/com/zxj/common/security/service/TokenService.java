@@ -4,6 +4,7 @@ import cn.hutool.core.lang.UUID;
 import com.zxj.common.core.contains.CacheConstants;
 import com.zxj.common.core.contains.JwtConstants;
 import com.zxj.common.core.domain.cache.LoginUserCache;
+import com.zxj.common.core.utils.ThreadLocalUtil;
 import com.zxj.common.core.utils.JwtUtils;
 import com.zxj.common.redis.service.RedisService;
 import io.jsonwebtoken.Claims;
@@ -124,6 +125,53 @@ public class TokenService {
             return null;
         }
         return claims;
+    }
+
+    /**
+     * 从上下文（ThreadLocal）获取用户身份缓存。
+     * <p>
+     * 该方法不会二次解析 token：前提是 {@link com.zxj.common.security.interceptor.TokenInterceptor}
+     * 已在本请求链路中写入 {@link ThreadLocalUtil#setUserKey(String)}。
+     * </p>
+     *
+     * @return 登录用户缓存（无则返回 null）
+     */
+    public LoginUserCache getLoginUserCacheFromContext() {
+        String userKey = ThreadLocalUtil.getUserKey();
+        if (userKey == null) {
+            return null;
+        }
+        return getLoginUserCache(userKey);
+    }
+
+    /**
+     * 基于上下文（ThreadLocal）删除登录用户缓存。
+     * <p>
+     * 该方法不会二次解析 token：前提是拦截器已写入用户 key。
+     * </p>
+     *
+     * @return true: 删除成功
+     */
+    public boolean deleteLoginUserFromContext() {
+        String userKey = ThreadLocalUtil.getUserKey();
+        if (userKey == null) {
+            return false;
+        }
+        return redisService.deleteObject(getCacheTokenKeyByUserKey(userKey));
+    }
+
+    /**
+     * 依据用户 key 刷新 token 过期时间（不需要 Claims）。
+     */
+    public void extendTokenByUserKey(String userKey) {
+        if (userKey == null) {
+            return;
+        }
+        String cacheTokenKey = getCacheTokenKeyByUserKey(userKey);
+        Long expire = redisService.getExpire(cacheTokenKey, TimeUnit.MINUTES);
+        if (expire != null && expire < CacheConstants.REFRESH_TIME) {
+            redisService.expire(cacheTokenKey, CacheConstants.EXP, TimeUnit.MINUTES);
+        }
     }
 
     //在身份认证通过之后才会调用的，并且在请求到达controller层之前  在拦截器中调用

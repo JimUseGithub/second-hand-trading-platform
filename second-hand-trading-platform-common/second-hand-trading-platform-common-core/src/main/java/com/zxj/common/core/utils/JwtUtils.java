@@ -5,9 +5,12 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.Map;
 
 public class JwtUtils {
+
+    private static final AtomicLong PARSE_TOKEN_CALLS = new AtomicLong();
 
     /**
      * 生成令牌
@@ -31,7 +34,25 @@ public class JwtUtils {
      * @return 数据
      */
     public static Claims parseToken(String token, String secret) {
+        // 可控的解析次数统计：通过系统属性开关，避免生产默认引入开销
+        if (Boolean.getBoolean("zxj.jwt.parse.metrics.enabled")) {
+            PARSE_TOKEN_CALLS.incrementAndGet();
+        }
         return Jwts.parser().setSigningKey(secret).parseClaimsJws(token).getBody();
+    }
+
+    /**
+     * 清空解析次数统计（仅在开启 zxj.jwt.parse.metrics.enabled 时有意义）。
+     */
+    public static void resetParseTokenCalls() {
+        PARSE_TOKEN_CALLS.set(0);
+    }
+
+    /**
+     * 获取解析次数统计（仅在开启 zxj.jwt.parse.metrics.enabled 时有意义）。
+     */
+    public static long getParseTokenCalls() {
+        return PARSE_TOKEN_CALLS.get();
     }
 
 

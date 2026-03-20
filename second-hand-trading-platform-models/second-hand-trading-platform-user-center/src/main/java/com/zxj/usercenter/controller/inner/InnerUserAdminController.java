@@ -1,6 +1,5 @@
 package com.zxj.usercenter.controller.inner;
 
-import cn.hutool.core.util.StrUtil;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
 import com.zxj.common.core.domain.cache.LoginUserCache;
@@ -22,7 +21,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -42,9 +40,6 @@ public class InnerUserAdminController {
 
     private final IUserAdminService userAdminService;
     private final TokenService tokenService;
-
-    @Value("${zxj.jwt.token.secret}")
-    private String secret;
 
     @GetMapping("/page")
     @Operation(summary = "用户分页列表")
@@ -83,21 +78,14 @@ public class InnerUserAdminController {
     }
 
     private void assertAdmin(String token) {
-        token = removeTokenPrefix(token);
-        LoginUserCache loginUserCache = tokenService.getLoginUserCacheFromToken(token, secret);
+        // token 参数在这里不再触发二次解析；统一从 ThreadLocal 读取上下文
+        LoginUserCache loginUserCache = tokenService.getLoginUserCacheFromContext();
         if (loginUserCache == null || loginUserCache.getIdentity() == null) {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
         if (!UserIdentity.ADMIN.getValue().equals(loginUserCache.getIdentity())) {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
-    }
-
-    private static String removeTokenPrefix(String token) {
-        if (StrUtil.isNotEmpty(token) && token.startsWith(HttpConstants.PREFIX)) {
-            token = token.replaceFirst(HttpConstants.PREFIX, StrUtil.EMPTY);
-        }
-        return token;
     }
 }
 

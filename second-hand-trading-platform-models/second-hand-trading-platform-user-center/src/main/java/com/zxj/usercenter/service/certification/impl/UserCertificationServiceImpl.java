@@ -3,10 +3,10 @@ package com.zxj.usercenter.service.certification.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.cache.LoginUserCache;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.common.core.enums.UserIdentity;
+import com.zxj.common.core.utils.ThreadLocalUtil;
 import com.zxj.common.security.exception.ServiceException;
 import com.zxj.common.security.service.TokenService;
 import com.zxj.usercenter.domain.certification.dto.UserCertificationSubmitDTO;
@@ -17,10 +17,8 @@ import com.zxj.usercenter.domain.user.entity.UserCertification;
 import com.zxj.usercenter.mapper.user.UserCertificationMapper;
 import com.zxj.usercenter.mapper.user.UserMapper;
 import com.zxj.usercenter.service.certification.IUserCertificationService;
-import io.jsonwebtoken.Claims;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,9 +32,6 @@ public class UserCertificationServiceImpl implements IUserCertificationService {
     private final TokenService tokenService;
     private final UserMapper userMapper;
     private final UserCertificationMapper userCertificationMapper;
-
-    @Value("${zxj.jwt.token.secret}")
-    private String secret;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -143,31 +138,19 @@ public class UserCertificationServiceImpl implements IUserCertificationService {
     }
 
     private LoginInfo assertOrdinaryAndGetUserId(String token) {
-        token = removeTokenPrefix(token);
-        LoginUserCache cache = tokenService.getLoginUserCacheFromToken(token, secret);
+        // token 参数在这里不再触发二次解析；统一从 ThreadLocal 读取上下文
+        LoginUserCache cache = tokenService.getLoginUserCacheFromContext();
         if (cache == null || cache.getIdentity() == null) {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
         if (!UserIdentity.ORDINARY.getValue().equals(cache.getIdentity())) {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
-
-        Claims claims = tokenService.getClaimsFromToken(token, secret);
-        if (claims == null) {
-            throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
-        }
-        Long userId = tokenService.getUserId(claims);
+        Long userId = ThreadLocalUtil.getUserId();
         if (userId == null) {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
         return new LoginInfo(userId, cache.getUserKey(), LocalDateTime.now());
-    }
-
-    private static String removeTokenPrefix(String token) {
-        if (StrUtil.isNotEmpty(token) && token.startsWith(HttpConstants.PREFIX)) {
-            token = token.replaceFirst(HttpConstants.PREFIX, StrUtil.EMPTY);
-        }
-        return token;
     }
 
     private record LoginInfo(Long userId, String userKey, LocalDateTime now) {

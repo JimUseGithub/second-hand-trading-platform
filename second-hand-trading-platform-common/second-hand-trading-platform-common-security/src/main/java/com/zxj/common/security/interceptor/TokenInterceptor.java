@@ -32,6 +32,9 @@ public class TokenInterceptor implements HandlerInterceptor {
      */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        // 防御性清理：避免极端链路下残留旧值
+        ThreadLocalUtil.remove();
+
         log.debug("TokenInterceptor preHandle 拦截请求: {}", request.getRequestURI());
 
         // 1. 从请求头中获取token
@@ -42,6 +45,10 @@ public class TokenInterceptor implements HandlerInterceptor {
         }
         // 3. 判断token是否需要延长
         Claims claims = tokenService.getClaimsFromToken(token, secret);
+        if (claims == null) {
+            // claims 为空时不写 ThreadLocal，避免后续取值 NPE/类型风险
+            return true;
+        }
         tokenService.extendToken(claims);
 
 
@@ -54,11 +61,16 @@ public class TokenInterceptor implements HandlerInterceptor {
     }
 
     /**
-     * 请求结束后, 移除用户信息
+     * 请求结束后, 移除用户信息（必须在 afterCompletion 中清理，避免线程复用串扰）
      */
     @Override
-    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
         ThreadLocalUtil.remove();
+    }
+
+    @Override
+    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+        // no-op：ThreadLocal 清理在 afterCompletion 中完成
     }
 
     /**

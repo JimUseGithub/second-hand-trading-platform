@@ -4,7 +4,6 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.zxj.common.core.contains.Constants;
-import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
 import com.zxj.common.core.domain.cache.LoginUserCache;
 import com.zxj.common.core.enums.ResultCode;
@@ -122,15 +121,13 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
      */
     @Override
     public R<LoginUserVO> info(String token) {
-        // 1. 如果前端设置了令牌前缀，则裁剪掉前缀
-        token = removeTokenPrefix(token);
-        // 2. 调用 token 服务从 redis 中获取用户信息
-        LoginUserCache loginUserCache =  tokenService.getLoginUserCacheFromToken(token, secret);
+        // token 参数在这里不再触发二次解析；统一从 ThreadLocal 读取上下文
+        LoginUserCache loginUserCache = tokenService.getLoginUserCacheFromContext();
 
         // 3. 封装返回信息
         if (loginUserCache == null) {
             // 信息查询不到, 抛登录失效异常
-            log.error("用户信息查询不到，token:{}", token);
+            log.error("用户信息查询不到，token(ignored)：{}", token);
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
         return R.ok(BeanUtil.copyProperties(loginUserCache, LoginUserVO.class));
@@ -143,16 +140,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
      */
     @Override
     public boolean logout(String token) {
-        // 1. 如果前端设置了令牌前缀，则裁剪掉前缀
-        token = removeTokenPrefix(token);
-        // 2. 调用 token 服务删除登录用户信息
-        return tokenService.deleteLoginUser(token, secret);
-    }
-
-    private static String removeTokenPrefix(String token) {
-        if (StrUtil.isNotEmpty(token) && token.startsWith(HttpConstants.PREFIX)) {
-            token = token.replaceFirst(HttpConstants.PREFIX, StrUtil.EMPTY);
-        }
-        return token;
+        // token 参数在这里不再触发二次解析；统一从 ThreadLocal 读取上下文
+        return tokenService.deleteLoginUserFromContext();
     }
 }
