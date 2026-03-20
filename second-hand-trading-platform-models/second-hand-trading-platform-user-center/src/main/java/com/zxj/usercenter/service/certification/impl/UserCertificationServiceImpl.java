@@ -123,8 +123,17 @@ public class UserCertificationServiceImpl implements IUserCertificationService {
     }
 
     @Override
-    public boolean certifiedByToken(String token) {
+    public boolean validateUserStatusAndCertified(String token) {
         LoginInfo loginInfo = assertOrdinaryAndGetUserId(token);
+
+        User user = userMapper.selectById(loginInfo.userId());
+        if (user == null) {
+            throw new ServiceException(ResultCode.FAILED_USER_NOT_EXISTS);
+        }
+        if (user.getStatus() != null && user.getStatus() == 0) {
+            throw new ServiceException(ResultCode.FAILED_USER_BANNED);
+        }
+
         UserCertification cert = userCertificationMapper.selectOne(
                 Wrappers.<UserCertification>lambdaQuery()
                         .select(UserCertification::getAuditStatus)

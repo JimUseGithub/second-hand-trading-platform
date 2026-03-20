@@ -55,7 +55,7 @@
   - 代码：[InnerUserAdminController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerUserAdminController.java)
 
 - [x] 实名认证校验（内部，供 trade 调用）
-  - [x] 当前登录用户是否已实名认证：`GET /inner/certification/certified`
+  - [x] 校验用户状态 + 实名认证：`GET /inner/certification/validate`
   - 代码：[InnerCertificationController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerCertificationController.java)
 
 ### 1.3 TradeService（网关前缀 `/api/friend/trade/`）
@@ -69,7 +69,7 @@
 
 ### 2.1 P0（先实现：打通“交易闭环”）
 
-- [ ] UserCenterService：用户状态 + 实名认证校验接口（供 trade 下单/发布前校验）
+- [x] UserCenterService：用户状态 + 实名认证校验接口（供 trade 下单/发布前校验）
 - [ ] TradeService：商品分类
   - [ ] 分类列表查询
   - [ ] 分类新增/编辑/删除/排序（供 system 后台管理调用）
@@ -120,4 +120,3 @@
   → 确认收货（划转积分 + 流水）  
   → 评价（依赖订单完成校验）  
   → 管理端聚合（system 对外封装内部能力）
-

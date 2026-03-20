@@ -12,6 +12,6 @@ public interface IUserCertificationService {
 
     UserCertificationDetailVO detail(String token);
 
-    boolean certifiedByToken(String token);
+    boolean validateUserStatusAndCertified(String token);
 }
 

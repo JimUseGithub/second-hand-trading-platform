@@ -21,11 +21,11 @@ public class InnerCertificationController {
 
     private final IUserCertificationService certificationService;
 
-    @GetMapping("/certified")
-    @Operation(summary = "当前登录用户是否已实名认证")
+    @GetMapping("/validate")
+    @Operation(summary = "校验用户状态 + 实名认证（供 trade 下单/发布前校验）")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Boolean> certified(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
-        return R.ok(certificationService.certifiedByToken(token));
+    public R<Boolean> validate(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+        return R.ok(certificationService.validateUserStatusAndCertified(token));
     }
 }
 
