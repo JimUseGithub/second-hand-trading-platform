@@ -5,12 +5,12 @@ import com.zxj.trade.domain.goods.dto.GoodsEditDTO;
 import com.zxj.trade.domain.goods.dto.GoodsMyListQueryDTO;
 import com.zxj.trade.domain.goods.dto.GoodsPublicListQueryDTO;
 import com.zxj.trade.domain.goods.dto.GoodsPublishDTO;
-import com.zxj.trade.domain.goods.dto.InnerGoodsAddDTO;
-import com.zxj.trade.domain.goods.dto.InnerGoodsEditDTO;
-import com.zxj.trade.domain.goods.dto.InnerGoodsPageQueryDTO;
-import com.zxj.trade.domain.goods.dto.InnerGoodsStatusDTO;
-import com.zxj.trade.domain.goods.vo.GoodsDetailVO;
-import com.zxj.trade.domain.goods.vo.GoodsListItemVO;
+import com.zxj.api.trade.dto.InnerGoodsAddDTO;
+import com.zxj.api.trade.dto.InnerGoodsEditDTO;
+import com.zxj.api.trade.dto.InnerGoodsPageQueryDTO;
+import com.zxj.api.trade.dto.InnerGoodsStatusDTO;
+import com.zxj.api.trade.vo.GoodsDetailVO;
+import com.zxj.api.trade.vo.GoodsListItemVO;
 
 public interface IGoodsService {
 

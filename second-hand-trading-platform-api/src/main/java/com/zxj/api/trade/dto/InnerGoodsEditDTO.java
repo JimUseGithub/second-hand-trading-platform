@@ -1,6 +1,5 @@
-package com.zxj.trade.domain.goods.dto;
+package com.zxj.api.trade.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -12,8 +11,10 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-@Schema(description = "后台新增商品")
-public class InnerGoodsAddDTO {
+public class InnerGoodsEditDTO {
+
+    @NotNull
+    private Long goodsId;
 
     @NotNull
     private Long categoryId;
@@ -45,16 +46,10 @@ public class InnerGoodsAddDTO {
     private List<@NotBlank String> images;
 
     @NotNull
-    @Schema(description = "1-普通用户商品（需 sellerId） 2-平台官方")
     @Min(1)
     @Max(2)
     private Integer source;
 
-    @Schema(description = "source=1 时必填：卖家用户id")
+    /** source=1 时必填 */
     private Long sellerId;
-
-    @Schema(description = "初始状态：0上架 1下架，默认0")
-    @Min(0)
-    @Max(1)
-    private Integer status = 0;
 }

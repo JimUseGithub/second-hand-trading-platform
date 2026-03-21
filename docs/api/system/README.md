@@ -33,7 +33,8 @@ flowchart LR
 
 | 配置 | 说明 |
 |------|------|
-| `zxj.trade.service.base-url` | system 访问 trade 的基地址（如 `http://127.0.0.1:9203`） |
+| Nacos 服务发现 | system、trade 均注册到 Nacos；通过 **OpenFeign** 按服务名 **`trade-service`**（与 `spring.application.name` 一致）调用 trade，不再使用固定 `base-url` |
+| `spring-cloud-starter-loadbalancer` | Feign 与 Nacos 配合解析实例时需要（已加入 system 模块依赖） |
 
 ---
 
@@ -76,7 +77,8 @@ flowchart LR
 - 管理员账号：[SysUserController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/sysuser/SysUserController.java)
 - 分类：[AdminGoodsCategoryController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsCategoryController.java)
 - 商品：[AdminGoodsController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsController.java)
-- 转发客户端：[TradeServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeServiceClient.java)
+- 转发封装：[TradeServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeServiceClient.java)（内部使用 `com.zxj.api.trade.client.*` Feign 客户端）
+- 跨服务契约与 DTO：[second-hand-trading-platform-api](../../../second-hand-trading-platform-api/)
 
 ---
 
@@ -86,7 +88,7 @@ flowchart LR
 
 1. 先 **管理员登录** system：`POST /api/system/sys-user/login`，取得 `token`。
 2. 调用本目录各接口时携带 `Authorization: Bearer {token}`。
-3. 确保 **trade-service** 已启动且 `zxj.trade.service.base-url` 可达。
+3. 确保 **trade-service** 已在 **Nacos** 注册且网络可达（Feign 按服务名解析）。
 4. 若返回 `2000` 或连接异常，优先检查 trade 是否存活、网络与配置。
 
 更完整的端到端测试方案见 [trade/README.md §4](../trade/README.md#4-接口测试方案)。

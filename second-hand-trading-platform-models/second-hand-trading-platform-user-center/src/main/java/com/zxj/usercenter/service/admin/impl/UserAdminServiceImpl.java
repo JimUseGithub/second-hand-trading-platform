@@ -5,6 +5,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
+import com.zxj.api.trade.client.TradeIntegralFeignClient;
 import com.zxj.common.core.domain.vo.PageVO;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.common.security.exception.ServiceException;
@@ -18,12 +19,10 @@ import com.zxj.usercenter.domain.user.entity.UserCertification;
 import com.zxj.usercenter.mapper.user.UserCertificationMapper;
 import com.zxj.usercenter.mapper.user.UserMapper;
 import com.zxj.usercenter.service.admin.IUserAdminService;
+import feign.FeignException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -36,9 +35,7 @@ public class UserAdminServiceImpl implements IUserAdminService {
 
     private final UserMapper userMapper;
     private final UserCertificationMapper userCertificationMapper;
-
-    @Value("${zxj.trade.service.base-url:http://127.0.0.1:9203}")
-    private String tradeServiceBaseUrl;
+    private final TradeIntegralFeignClient tradeIntegralFeignClient;
 
     @Override
     public PageVO<UserAdminListVO> page(UserAdminQueryDTO queryDTO) {
@@ -139,14 +136,12 @@ public class UserAdminServiceImpl implements IUserAdminService {
     }
 
     private void grantCertificationIntegral(Long userId) {
-        RestTemplate restTemplate = new RestTemplate();
-        String url = StrUtil.format("{}/inner/integral/certification/reward?userId={}", tradeServiceBaseUrl, userId);
         try {
-            com.zxj.common.core.domain.R<?> resp = restTemplate.postForObject(url, null, com.zxj.common.core.domain.R.class);
+            R<Void> resp = tradeIntegralFeignClient.grantCertificationReward(userId);
             if (resp == null || resp.getCode() != ResultCode.SUCCESS.getCode()) {
                 throw new ServiceException(ResultCode.ERROR);
             }
-        } catch (RestClientException e) {
+        } catch (FeignException e) {
             throw new ServiceException(ResultCode.ERROR);
         }
     }

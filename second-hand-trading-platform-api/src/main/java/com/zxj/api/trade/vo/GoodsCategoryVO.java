@@ -1,10 +1,12 @@
-package com.zxj.system.integration.trade.vo;
+package com.zxj.api.trade.vo;
 
 import lombok.Data;
 
 @Data
-public class TradeGoodsCategoryVO {
+public class GoodsCategoryVO {
+
     private Long categoryId;
     private String name;
+    /** 排序，越小越靠前 */
     private Integer sort;
 }

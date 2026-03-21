@@ -1,9 +1,9 @@
 package com.zxj.trade.service.category;
 
-import com.zxj.trade.domain.category.dto.GoodsCategoryAddDTO;
-import com.zxj.trade.domain.category.dto.GoodsCategoryEditDTO;
-import com.zxj.trade.domain.category.dto.GoodsCategorySortDTO;
-import com.zxj.trade.domain.category.vo.GoodsCategoryVO;
+import com.zxj.api.trade.dto.GoodsCategoryAddDTO;
+import com.zxj.api.trade.dto.GoodsCategoryEditDTO;
+import com.zxj.api.trade.dto.GoodsCategorySortDTO;
+import com.zxj.api.trade.vo.GoodsCategoryVO;
 
 import java.util.List;
 

@@ -1,24 +1,26 @@
-package com.zxj.trade.domain.goods.vo;
+package com.zxj.api.trade.vo;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
-@Schema(description = "商品列表项")
-public class GoodsListItemVO {
+public class GoodsDetailVO {
 
     private Long goodsId;
+    private Long sellerId;
     private Long categoryId;
     private String categoryName;
     private String title;
     private Integer conditionLevel;
     private Integer price;
+    private String detail;
     private Integer tradeType;
     private Integer status;
     private Integer source;
-    /** 封面图（sort 最小的一张） */
-    private String coverImage;
     private LocalDateTime createTime;
+    private LocalDateTime updateTime;
+    /** 图片路径（按 sort 升序） */
+    private List<String> images;
 }

@@ -1,7 +1,7 @@
 package com.zxj.trade.controller.category;
 
 import com.zxj.common.core.domain.R;
-import com.zxj.trade.domain.category.vo.GoodsCategoryVO;
+import com.zxj.api.trade.vo.GoodsCategoryVO;
 import com.zxj.trade.service.category.IGoodsCategoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

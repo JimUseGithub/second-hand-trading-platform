@@ -1,11 +1,12 @@
-package com.zxj.system.integration.trade.vo;
+package com.zxj.api.trade.vo;
 
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Data
-public class TradeGoodsListItemVO {
+public class GoodsListItemVO {
+
     private Long goodsId;
     private Long categoryId;
     private String categoryName;
@@ -15,6 +16,7 @@ public class TradeGoodsListItemVO {
     private Integer tradeType;
     private Integer status;
     private Integer source;
+    /** 封面图（sort 最小的一张） */
     private String coverImage;
     private LocalDateTime createTime;
 }

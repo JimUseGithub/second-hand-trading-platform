@@ -1,12 +1,12 @@
 package com.zxj.system.controller.admin;
 
+import com.zxj.api.trade.dto.GoodsCategoryAddDTO;
+import com.zxj.api.trade.dto.GoodsCategoryEditDTO;
+import com.zxj.api.trade.dto.GoodsCategorySortDTO;
+import com.zxj.api.trade.vo.GoodsCategoryVO;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
 import com.zxj.system.integration.trade.TradeServiceClient;
-import com.zxj.system.integration.trade.dto.TradeGoodsCategoryAddDTO;
-import com.zxj.system.integration.trade.dto.TradeGoodsCategoryEditDTO;
-import com.zxj.system.integration.trade.dto.TradeGoodsCategorySortDTO;
-import com.zxj.system.integration.trade.vo.TradeGoodsCategoryVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.enums.ParameterIn;
@@ -38,7 +38,7 @@ public class AdminGoodsCategoryController {
     @GetMapping("/list")
     @Operation(summary = "分类列表")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<List<TradeGoodsCategoryVO>> list(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+    public R<List<GoodsCategoryVO>> list(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
         return tradeServiceClient.categoryList(token);
     }
 
@@ -46,7 +46,7 @@ public class AdminGoodsCategoryController {
     @Operation(summary = "新增分类")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
     public R<Void> add(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
-                       @Valid @RequestBody TradeGoodsCategoryAddDTO dto) {
+                       @Valid @RequestBody GoodsCategoryAddDTO dto) {
         return tradeServiceClient.categoryAdd(token, dto);
     }
 
@@ -54,7 +54,7 @@ public class AdminGoodsCategoryController {
     @Operation(summary = "编辑分类")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
     public R<Void> edit(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
-                        @Valid @RequestBody TradeGoodsCategoryEditDTO dto) {
+                        @Valid @RequestBody GoodsCategoryEditDTO dto) {
         return tradeServiceClient.categoryEdit(token, dto);
     }
 
@@ -70,7 +70,7 @@ public class AdminGoodsCategoryController {
     @Operation(summary = "批量排序")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
     public R<Void> sort(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
-                        @Valid @RequestBody TradeGoodsCategorySortDTO dto) {
+                        @Valid @RequestBody GoodsCategorySortDTO dto) {
         return tradeServiceClient.categorySort(token, dto);
     }
 }

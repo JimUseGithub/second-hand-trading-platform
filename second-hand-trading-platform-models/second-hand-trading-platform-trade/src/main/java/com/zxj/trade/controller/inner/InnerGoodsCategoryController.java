@@ -2,10 +2,10 @@ package com.zxj.trade.controller.inner;
 
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
-import com.zxj.trade.domain.category.dto.GoodsCategoryAddDTO;
-import com.zxj.trade.domain.category.dto.GoodsCategoryEditDTO;
-import com.zxj.trade.domain.category.dto.GoodsCategorySortDTO;
-import com.zxj.trade.domain.category.vo.GoodsCategoryVO;
+import com.zxj.api.trade.dto.GoodsCategoryAddDTO;
+import com.zxj.api.trade.dto.GoodsCategoryEditDTO;
+import com.zxj.api.trade.dto.GoodsCategorySortDTO;
+import com.zxj.api.trade.vo.GoodsCategoryVO;
 import com.zxj.trade.service.category.IGoodsCategoryService;
 import com.zxj.trade.support.AdminAuthSupport;
 import io.swagger.v3.oas.annotations.Operation;
