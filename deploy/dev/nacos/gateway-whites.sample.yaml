@@ -1,0 +1,9 @@
+# 示例：放到 Nacos 共享配置 `gateway-whites.yaml`（与 gateway bootstrap 中 shared-configs 一致）
+# 未登录可浏览：分类列表 + 商品公开列表/详情（与 TRD「未登录可浏览」一致）
+zxj:
+  security:
+    ignore:
+      whites:
+        - /api/friend/trade/goods-category/list
+        - /api/friend/trade/goods/list
+        - /api/friend/trade/goods/detail/**

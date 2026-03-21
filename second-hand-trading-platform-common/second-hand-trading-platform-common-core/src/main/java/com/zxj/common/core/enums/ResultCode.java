@@ -68,7 +68,13 @@ public enum ResultCode {
 
     FAILED_NOT_SUPPORT_PROGRAM(3601, "当前不支持此语言"),
 
-    FAILED_RABBIT_PRODUCE(3701, "mq生产消息异常");
+    FAILED_RABBIT_PRODUCE(3701, "mq生产消息异常"),
+
+    /** 分类下仍存在上架或已下单商品，禁止删除分类 */
+    FAILED_CATEGORY_HAS_ACTIVE_GOODS(3201, "该分类下存在上架或已下单商品，无法删除"),
+
+    /** 商品当前状态不允许执行该操作 */
+    FAILED_GOODS_STATUS_CONFLICT(3202, "当前商品状态不允许该操作");
 
     private final int code;
 

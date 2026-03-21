@@ -122,12 +122,14 @@ create table `tb_goods`
     detail           varchar(500)    not null comment '详情',
     trade_type       tinyint         not null comment '交易方式：1-当面交易，2-线下自提',
     status           tinyint         not null default 0 comment '商品状态：0-上架，1-已下架，2-已下单',
+    source           tinyint         not null default 1 comment '商品来源：1-普通用户，2-平台官方',
     create_time      datetime        not null comment '发布时间',
     update_time      datetime comment '更新时间',
     primary key (`goods_id`),
     key `idx_category_status_time` (`category_id`, `status`, `create_time`),
     key `idx_seller_status_time` (`seller_id`, `status`, `create_time`),
-    key `idx_goods_title` (`title`)
+    key `idx_goods_title` (`title`),
+    key `idx_goods_source` (`source`)
 ) engine = InnoDB
   default charset = utf8mb4
     comment '商品表';
