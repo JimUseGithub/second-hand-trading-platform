@@ -38,14 +38,14 @@ public class AdminGoodsCategoryController {
     @GetMapping("/list")
     @Operation(summary = "分类列表")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<List<GoodsCategoryVO>> list(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+    public R<List<GoodsCategoryVO>> list(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token) {
         return tradeServiceClient.categoryList(token);
     }
 
     @PostMapping("/add")
     @Operation(summary = "新增分类")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> add(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> add(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                        @Valid @RequestBody GoodsCategoryAddDTO dto) {
         return tradeServiceClient.categoryAdd(token, dto);
     }
@@ -53,7 +53,7 @@ public class AdminGoodsCategoryController {
     @PutMapping("/edit")
     @Operation(summary = "编辑分类")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> edit(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> edit(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                         @Valid @RequestBody GoodsCategoryEditDTO dto) {
         return tradeServiceClient.categoryEdit(token, dto);
     }
@@ -61,7 +61,7 @@ public class AdminGoodsCategoryController {
     @DeleteMapping("/delete")
     @Operation(summary = "删除分类")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> delete(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> delete(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                           @RequestParam Long categoryId) {
         return tradeServiceClient.categoryDelete(token, categoryId);
     }
@@ -69,7 +69,7 @@ public class AdminGoodsCategoryController {
     @PostMapping("/sort")
     @Operation(summary = "批量排序")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> sort(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> sort(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                         @Valid @RequestBody GoodsCategorySortDTO dto) {
         return tradeServiceClient.categorySort(token, dto);
     }

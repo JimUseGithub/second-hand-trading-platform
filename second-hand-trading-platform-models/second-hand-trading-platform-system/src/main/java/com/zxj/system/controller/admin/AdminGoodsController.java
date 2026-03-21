@@ -40,7 +40,7 @@ public class AdminGoodsController {
     @GetMapping("/page")
     @Operation(summary = "商品分页")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<PageVO<GoodsListItemVO>> page(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<PageVO<GoodsListItemVO>> page(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                                            @Valid InnerGoodsPageQueryDTO query) {
         return tradeServiceClient.goodsPage(token, query);
     }
@@ -48,7 +48,7 @@ public class AdminGoodsController {
     @GetMapping("/detail/{goodsId}")
     @Operation(summary = "商品详情")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<GoodsDetailVO> detail(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<GoodsDetailVO> detail(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                                    @PathVariable Long goodsId) {
         return tradeServiceClient.goodsDetail(token, goodsId);
     }
@@ -56,7 +56,7 @@ public class AdminGoodsController {
     @PostMapping("/add")
     @Operation(summary = "新增商品（含官方活动 source=2）")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> add(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> add(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                        @Valid @RequestBody InnerGoodsAddDTO dto) {
         return tradeServiceClient.goodsAdd(token, dto);
     }
@@ -64,7 +64,7 @@ public class AdminGoodsController {
     @PutMapping("/edit")
     @Operation(summary = "编辑商品")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> edit(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> edit(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                         @Valid @RequestBody InnerGoodsEditDTO dto) {
         return tradeServiceClient.goodsEdit(token, dto);
     }
@@ -72,7 +72,7 @@ public class AdminGoodsController {
     @DeleteMapping("/delete")
     @Operation(summary = "删除商品")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> delete(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> delete(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                           @RequestParam Long goodsId) {
         return tradeServiceClient.goodsDelete(token, goodsId);
     }
@@ -80,7 +80,7 @@ public class AdminGoodsController {
     @PutMapping("/status")
     @Operation(summary = "强制上下架")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Void> status(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<Void> status(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
                           @Valid @RequestBody InnerGoodsStatusDTO dto) {
         return tradeServiceClient.goodsStatus(token, dto);
     }

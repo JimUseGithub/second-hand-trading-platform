@@ -6,6 +6,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
 import com.zxj.api.trade.client.TradeIntegralFeignClient;
+import com.zxj.common.core.domain.R;
 import com.zxj.common.core.domain.vo.PageVO;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.common.security.exception.ServiceException;
