@@ -66,4 +66,4 @@ zxj:
       base-url: http://127.0.0.1:9202
   official:
     # 平台官方活动商品写入的 tb_user.user_id（需在用户库中存在）
-    seller-user-id: 1
+    seller-user-id: 2034813824104599553

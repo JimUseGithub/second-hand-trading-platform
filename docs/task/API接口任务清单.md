@@ -38,10 +38,10 @@
 代码：[UserController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/user/UserController.java)
 - 文件上传：`POST /api/friend/user/file/upload`（下游：`/file/upload`）  
 代码：[FileController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/file/FileController.java)  
-文档：[文件上传API文档介绍.md](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/docs/api/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0API%E6%96%87%E6%A1%A3%E4%BB%8B%E7%BB%8D.md)
+文档：[user-center/file-upload.md](../api/user-center/file-upload.md)
 - 实名认证提交：`POST /api/friend/user/certification/submit`（下游：`/certification/submit`）  
 代码：[UserCertificationController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/certification/UserCertificationController.java)  
-文档：[接口文档-用户端实名认证.md](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/docs/api/%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3-%E7%94%A8%E6%88%B7%E7%AB%AF%E5%AE%9E%E5%90%8D%E8%AE%A4%E8%AF%81.md)
+文档索引：[user-center/README.md](../api/user-center/README.md)（含 `certification-*.md`）
 - 实名认证状态：`GET /api/friend/user/certification/status`（下游：`/certification/status`）  
 代码：[UserCertificationController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/certification/UserCertificationController.java)
 - 实名认证详情（当前登录用户）：`GET /api/friend/user/certification/detail`（下游：`/certification/detail`）  
