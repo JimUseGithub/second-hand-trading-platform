@@ -118,7 +118,7 @@ public class UserCertificationServiceImpl implements IUserCertificationService {
     }
 
     @Override
-    public boolean validateUserStatusAndCertified(String token) {
+    public void validateUserStatusAndCertified(String token) {
         LoginInfo loginInfo = assertOrdinaryAndGetUserId(token);
 
         User user = userMapper.selectById(loginInfo.userId());
@@ -134,7 +134,12 @@ public class UserCertificationServiceImpl implements IUserCertificationService {
                         .select(UserCertification::getAuditStatus)
                         .eq(UserCertification::getUserId, loginInfo.userId())
         );
-        return cert != null && cert.getAuditStatus() != null && cert.getAuditStatus() == 1;
+        if (cert == null || cert.getAuditStatus() == null || cert.getAuditStatus() != 1) {
+            if (cert != null && cert.getAuditStatus() != null && cert.getAuditStatus() == 2) {
+                throw new ServiceException(ResultCode.FAILED_USER_CERTIFICATION_REJECTED);
+            }
+            throw new ServiceException(ResultCode.FAILED_USER_NOT_CERTIFIED);
+        }
     }
 
     private LoginInfo assertOrdinaryAndGetUserId(String token) {

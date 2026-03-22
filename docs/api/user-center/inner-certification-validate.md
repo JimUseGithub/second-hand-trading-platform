@@ -14,7 +14,8 @@
 
 ## 2. 业务说明
 
-`certificationService.validateUserStatusAndCertified(token)`：校验用户状态 + 是否已通过实名，供 trade 发布商品等前置调用。
+`certificationService.validateUserStatusAndCertified(token)`：校验用户状态 + 是否已通过实名，供 trade 发布商品等前置调用。  
+未通过时由全局异常处理返回 **`R`**（HTTP 仍为 200）：**3105**「未实名」、**3106**「实名审核失败」；成功时 **1000** 且 `data` 为空。
 
 ## 3. 请求参数
 
@@ -24,7 +25,7 @@
 
 ## 4. 响应结构
 
-`R<Boolean>`：`data` 为 `true`/`false` 表示是否通过校验。
+`R<Void>`：成功 `code=1000`；失败为业务码（如 **3105**、**3106**）及对应 `msg`（由 trade 侧 Feign 消费后映射为对 C 端统一文案 **3107**）。
 
 ## 5. 测试请求模板（curl）
 

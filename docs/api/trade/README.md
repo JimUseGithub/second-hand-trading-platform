@@ -147,7 +147,7 @@ flowchart TB
 
 | 场景 | trade 行为 |
 |------|------------|
-| C 端发布 / 上架 | `UserCertificationClient` → `GET {user-base-url}/inner/certification/validate` |
+| C 端发布 / 上架 | `UserCertificationClient` → OpenFeign `user-service` `GET /inner/certification/validate`（Nacos 服务发现，无硬编码 URL） |
 | 实名审核通过赠分 | user-service → `POST /inner/integral/certification/reward?userId=...`（见积分内部接口文档） |
 
 ### 3.4 与数据库核心表（参见 init.sql）
@@ -165,7 +165,7 @@ flowchart TB
 | 配置项 | 说明 |
 |--------|------|
 | trade-service | 启动后默认 `http://localhost:9203`（以 `bootstrap.yaml` 为准） |
-| user-service | `http://localhost:9202`，trade 中 `zxj.user.service.base-url` 需指向可访问地址 |
+| user-service | 与 trade 同注册到 Nacos（服务名 `user-service`），供 Feign 发现；本地直连调试可访问 `http://localhost:9202` |
 | Redis | JWT 与登录态依赖 Redis，需与各服务配置一致 |
 | MySQL | 执行 [init.sql](../../../deploy/dev/sql/init.sql)，保证存在 `tb_goods.source` 等字段 |
 | 网关（可选） | `http://localhost:18080`，前缀 `/api/friend/trade/` |

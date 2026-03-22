@@ -12,6 +12,9 @@ public interface IUserCertificationService {
 
     UserCertificationDetailVO detail(String token);
 
-    boolean validateUserStatusAndCertified(String token);
+    /**
+     * 校验用户状态与实名已通过；不通过时抛出业务异常（码 3105「未实名」或 3106「实名审核失败」）。
+     */
+    void validateUserStatusAndCertified(String token);
 }
 

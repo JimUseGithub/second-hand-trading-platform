@@ -22,6 +22,19 @@
             <groupId>com.zxj</groupId>
             <artifactId>second-hand-trading-platform-api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+        </dependency>
+        <!-- 与 OpenFeign FallbackFactory 配合：Spring Cloud 2022+ 需开启 circuitbreaker 才会在远程失败时走降级 -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

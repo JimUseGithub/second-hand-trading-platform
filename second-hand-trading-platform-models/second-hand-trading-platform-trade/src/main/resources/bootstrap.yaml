@@ -28,6 +28,9 @@ spring:
           min-idle: 0
           max-wait: -1ms
   cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
     nacos:
       discovery:
         namespace: 3ef3738d-5186-44e8-a316-dc992a760cb0
@@ -61,9 +64,6 @@ zxj:
   jwt:
     token:
       secret: tianwanggaidihu@123
-  user:
-    service:
-      base-url: http://127.0.0.1:9202
   official:
     # 平台官方活动商品写入的 tb_user.user_id（需在用户库中存在）
     seller-user-id: 2034813824104599553

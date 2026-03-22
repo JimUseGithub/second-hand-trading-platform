@@ -24,8 +24,9 @@ public class InnerCertificationController {
     @GetMapping("/validate")
     @Operation(summary = "校验用户状态 + 实名认证（供 trade 下单/发布前校验）")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Boolean> validate(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
-        return R.ok(certificationService.validateUserStatusAndCertified(token));
+    public R<Void> validate(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+        certificationService.validateUserStatusAndCertified(token);
+        return R.ok();
     }
 }
 

@@ -26,49 +26,19 @@ public enum ResultCode {
     FAILED_USER_NOT_EXISTS(3102, "用户不存在"),
     FAILED_LOGIN(3103, "账号或密码错误"),
     FAILED_USER_BANNED(3104, "您已被列入黑名单, 请联系管理员."),
-    FAILED_USER_PHONE(3105, "你输入的手机号有误"),
 
-    FAILED_FREQUENT(3106, "操作频繁，请稍后重试"),
+    /** 内部/跨服务：用户未提交实名或尚在审核中（非已通过） */
+    FAILED_USER_NOT_CERTIFIED(3105, "未实名"),
 
-    FAILED_TIME_LIMIT(3107, "当天请求次数已达到上限"),
+    /** 内部/跨服务：管理员审核驳回 */
+    FAILED_USER_CERTIFICATION_REJECTED(3106, "实名审核失败"),
 
-    FAILED_SEND_CODE(3108, "验证码发送错误"),
-
-    FAILED_INVALID_CODE(3109, "验证码无效"),
-
-    FAILED_ERROR_CODE(3110, "验证码错误"),
-
-    EXAM_START_TIME_BEFORE_CURRENT_TIME(3201, "竞赛开始时间不能早于当前时间"),
-
-    EXAM_START_TIME_AFTER_END_TIME(3202, "竞赛开始时间不能晚于竞赛结束时间"),
-
-    EXAM_NOT_EXISTS(3203, "竞赛不存在"),
-
-    EXAM_QUESTION_NOT_EXISTS(3204, "为竞赛新增的题目不存在"),
-
-    EXAM_STARTED(3205, "竞赛已经开始，无法进行操作"),
-
-    EXAM_NOT_HAS_QUESTION(3206, "竞赛当中不包含题目"),
-
-    EXAM_IS_FINISH(3207, "竞赛已经结束不能进行操作"),
-
-    EXAM_IS_PUBLISH(3208, "竞赛已经发布不能进行编辑、删除、发布操作"),
-
-    EXAM_NOT_PUBLISH(3209, "竞赛未发布"),
-
-    USER_EXAM_HAS_ENTER(3301, "用户已经报过名，无需重复报名"),
-
-    FAILED_FILE_UPLOAD(3401, "文件上传失败"),
+    /**
+     * 对前端/调用方统一展示：未实名或未通过审核（勿将 3105/3106 的文案直接透出给 C 端时，应映射为本码）
+     */
+    FAILED_USER_CERTIFICATION_BLOCKED(3107, "账号未实名或者实名未通过，请重新进行实名认证"),
 
     FAILED_FILE_UPLOAD_TIME_LIMIT(3402, "当天上传图片数量超过上限"),
-
-    FAILED_FIRST_QUESTION(3501, "当前题目已经是第一题了哦"),
-
-    FAILED_LAST_QUESTION(3502, "当前题目已经是最后一题了哦"),
-
-    FAILED_NOT_SUPPORT_PROGRAM(3601, "当前不支持此语言"),
-
-    FAILED_RABBIT_PRODUCE(3701, "mq生产消息异常"),
 
     /** 分类下仍存在上架或已下单商品，禁止删除分类 */
     FAILED_CATEGORY_HAS_ACTIVE_GOODS(3201, "该分类下存在上架或已下单商品，无法删除"),
@@ -79,4 +49,16 @@ public enum ResultCode {
     private final int code;
 
     private final String msg;
+
+    /**
+     * 按数值反查枚举（用于解析跨服务 {@code R} 的 code）。
+     */
+    public static ResultCode fromCodeOrNull(int code) {
+        for (ResultCode c : values()) {
+            if (c.code == code) {
+                return c;
+            }
+        }
+        return null;
+    }
 }
