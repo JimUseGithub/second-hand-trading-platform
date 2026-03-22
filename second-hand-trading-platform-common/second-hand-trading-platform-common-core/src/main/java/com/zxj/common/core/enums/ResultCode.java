@@ -38,6 +38,7 @@ public enum ResultCode {
      */
     FAILED_USER_CERTIFICATION_BLOCKED(3107, "账号未实名或者实名未通过，请重新进行实名认证"),
 
+    FAILED_FILE_UPLOAD(3401, "文件上传失败"),
     FAILED_FILE_UPLOAD_TIME_LIMIT(3402, "当天上传图片数量超过上限"),
 
     /** 分类下仍存在上架或已下单商品，禁止删除分类 */
