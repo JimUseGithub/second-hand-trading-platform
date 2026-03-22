@@ -14,10 +14,10 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 @Slf4j
 @MapperScan("com.zxj.**.mapper")
 @EnableFeignClients(basePackages = "com.zxj.api.trade.client")
-public class SecondHandTradingPlatformApplication {
+public class SecondHandTradingPlatformSystemApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(SecondHandTradingPlatformApplication.class, args);
-        log.info("SecondHandTradingPlatformApplication启动成功");
+        SpringApplication.run(SecondHandTradingPlatformSystemApplication.class, args);
+        log.info("SecondHandTradingPlatformSystemApplication 启动成功");
     }
 }
