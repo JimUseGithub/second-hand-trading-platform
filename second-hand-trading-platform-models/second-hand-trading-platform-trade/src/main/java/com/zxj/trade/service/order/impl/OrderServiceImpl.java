@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.zxj.api.trade.vo.InnerOrderCreditCheckVO;
 import com.zxj.api.trade.vo.OrderDetailVO;
 import com.zxj.api.trade.vo.OrderListItemVO;
 import com.zxj.common.core.domain.vo.PageVO;
@@ -247,6 +248,34 @@ public class OrderServiceImpl implements IOrderService {
         if (orderMapper.updateById(order) <= 0) {
             throw new ServiceException(ResultCode.ERROR);
         }
+    }
+
+    @Override
+    public InnerOrderCreditCheckVO validateForCredit(Long orderId, Long raterId) {
+        if (orderId == null || raterId == null) {
+            throw new ServiceException(ResultCode.FAILED_PARAMS_VALIDATE);
+        }
+        TradeOrder order = orderMapper.selectById(orderId);
+        if (order == null) {
+            throw new ServiceException(ResultCode.FAILED_NOT_EXISTS);
+        }
+        if (!Objects.equals(order.getStatus(), TradeOrder.STATUS_COMPLETED)) {
+            throw new ServiceException(ResultCode.FAILED_ORDER_STATUS_CONFLICT);
+        }
+        Long rateeId;
+        if (Objects.equals(order.getBuyerId(), raterId)) {
+            rateeId = order.getSellerId();
+        } else if (Objects.equals(order.getSellerId(), raterId)) {
+            rateeId = order.getBuyerId();
+        } else {
+            throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
+        }
+        InnerOrderCreditCheckVO vo = new InnerOrderCreditCheckVO();
+        vo.setOrderId(order.getOrderId());
+        vo.setRaterId(raterId);
+        vo.setRateeId(rateeId);
+        vo.setStatus(order.getStatus());
+        return vo;
     }
 
     private void freezeBuyerIntegral(long buyerId, int price) {

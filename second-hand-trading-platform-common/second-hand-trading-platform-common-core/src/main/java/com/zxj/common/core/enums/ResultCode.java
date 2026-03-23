@@ -54,7 +54,10 @@ public enum ResultCode {
     FAILED_ORDER_STATUS_CONFLICT(3204, "当前订单状态不允许该操作"),
 
     /** 不能购买自己发布的商品 */
-    FAILED_CANNOT_BUY_OWN_GOODS(3205, "不能购买自己的商品");
+    FAILED_CANNOT_BUY_OWN_GOODS(3205, "不能购买自己的商品"),
+
+    /** 同一订单不允许重复评价 */
+    FAILED_CREDIT_ALREADY_RATED(3301, "您已经评价过该订单");
 
     private final int code;
 

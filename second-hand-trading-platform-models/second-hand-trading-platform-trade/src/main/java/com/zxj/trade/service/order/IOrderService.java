@@ -1,6 +1,7 @@
 package com.zxj.trade.service.order;
 
 import com.zxj.common.core.domain.vo.PageVO;
+import com.zxj.api.trade.vo.InnerOrderCreditCheckVO;
 import com.zxj.api.trade.vo.OrderDetailVO;
 import com.zxj.api.trade.vo.OrderListItemVO;
 import com.zxj.trade.domain.order.dto.OrderCreateDTO;
@@ -21,4 +22,9 @@ public interface IOrderService {
      * 买家确认收货：订单完成 + 买家解冻划出 + 卖家入账 + 双方流水，同一事务。
      */
     void confirmReceipt(String authorizationHeader, long buyerId, Long orderId);
+
+    /**
+     * 订单评价前校验：订单必须已完成，且 rater 为买家或卖家。
+     */
+    InnerOrderCreditCheckVO validateForCredit(Long orderId, Long raterId);
 }

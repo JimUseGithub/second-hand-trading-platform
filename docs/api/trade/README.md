@@ -125,6 +125,12 @@
 |------|------|----------|
 | [inner-integral-certification-reward.md](./inner-integral-certification-reward.md) | POST | `/inner/integral/certification/reward` |
 
+### 2.8 订单（内部，供 user-service 评价校验）
+
+| 文档 | 方法 | 下游路径 |
+|------|------|----------|
+| [inner-order-validate-credit.md](./inner-order-validate-credit.md) | GET | `/inner/order/validate-credit` |
+
 ---
 
 ## 3. 业务关联与调用顺序

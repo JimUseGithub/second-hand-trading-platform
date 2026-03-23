@@ -55,6 +55,11 @@
 - 实名认证校验（内部，供 trade 调用）
   - 校验用户状态 + 实名认证：`GET /inner/certification/validate`
   - 代码：[InnerCertificationController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerCertificationController.java)
+- 信用体系（C 端）
+  - 信用分查询：`GET /api/friend/user/credit/score`（下游：`/credit/score`）
+  - 评价提交：`POST /api/friend/user/credit/submit`（下游：`/credit/submit`）
+  - 评价记录：`GET /api/friend/user/credit/records`（下游：`/credit/records`）
+  - 代码：[CreditController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/credit/CreditController.java)
 
 ### 1.3 TradeService（网关前缀 `/api/friend/trade/`）
 
@@ -74,6 +79,8 @@
   代码：[OrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/order/OrderController.java)
 - 积分（C 端）：`GET /integral/balance`、`GET /integral/records`（余额、流水最多 100 条）  
   代码：[IntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/integral/IntegralController.java)
+- 订单校验（内部，供 user-service 评价前校验）：`GET /inner/order/validate-credit`  
+  代码：[InnerOrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerOrderController.java)
 
 ## 2. 待实现接口（建议按优先级推进）
 
@@ -100,11 +107,11 @@
 
 ### 2.2 P1（再实现：信用体系与跨服务校验）
 
-- TradeService：订单校验接口（供 user-service 评价前校验“已完成/评价权限”）
-- UserCenterService：信用体系
-  - 信用分查询
-  - 评价提交（依赖 TradeService 的订单校验）
-  - 评价记录查询
+- [x] TradeService：订单校验接口（供 user-service 评价前校验“已完成/评价权限”）
+- [x] UserCenterService：信用体系
+  - [x] 信用分查询
+  - [x] 评价提交（依赖 TradeService 的订单校验）
+  - [x] 评价记录查询
 
 ### 2.3 P2（最后实现：SystemService 对外管理接口聚合）
 
