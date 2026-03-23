@@ -1,0 +1,24 @@
+package com.zxj.trade.service.order;
+
+import com.zxj.common.core.domain.vo.PageVO;
+import com.zxj.api.trade.vo.OrderDetailVO;
+import com.zxj.api.trade.vo.OrderListItemVO;
+import com.zxj.trade.domain.order.dto.OrderCreateDTO;
+import com.zxj.trade.domain.order.dto.OrderListQueryDTO;
+
+public interface IOrderService {
+
+    /**
+     * 积分下单：校验 + 创建订单 + 冻结积分 + 商品置为已下单，同一事务。
+     */
+    Long placeOrder(String authorizationHeader, long buyerId, OrderCreateDTO dto);
+
+    PageVO<OrderListItemVO> pageMyOrders(long userId, OrderListQueryDTO query);
+
+    OrderDetailVO detail(long userId, Long orderId);
+
+    /**
+     * 买家确认收货：订单完成 + 买家解冻划出 + 卖家入账 + 双方流水，同一事务。
+     */
+    void confirmReceipt(String authorizationHeader, long buyerId, Long orderId);
+}

@@ -45,7 +45,16 @@ public enum ResultCode {
     FAILED_CATEGORY_HAS_ACTIVE_GOODS(3201, "该分类下存在上架或已下单商品，无法删除"),
 
     /** 商品当前状态不允许执行该操作 */
-    FAILED_GOODS_STATUS_CONFLICT(3202, "当前商品状态不允许该操作");
+    FAILED_GOODS_STATUS_CONFLICT(3202, "当前商品状态不允许该操作"),
+
+    /** 积分不足（下单时可用余额） */
+    FAILED_INTEGRAL_INSUFFICIENT(3203, "积分不足"),
+
+    /** 订单状态不允许该操作 */
+    FAILED_ORDER_STATUS_CONFLICT(3204, "当前订单状态不允许该操作"),
+
+    /** 不能购买自己发布的商品 */
+    FAILED_CANNOT_BUY_OWN_GOODS(3205, "不能购买自己的商品");
 
     private final int code;
 

@@ -9,7 +9,7 @@
 | 服务名 | `trade-service`（Spring 应用名） |
 | 默认端口 | `9203`（见 `bootstrap.yaml`） |
 | 网关前缀（C 端经网关） | `/api/friend/trade/` |
-| 路由裁剪 | 推荐 `StripPrefix=3`，裁剪 `/api/friend/trade` 后，下游实际路径为 `/goods/**`、`/goods-category/**` 等 |
+| 路由裁剪 | 推荐 `StripPrefix=3`，裁剪 `/api/friend/trade` 后，下游实际路径为 `/goods/**`、`/goods-category/**`、`/order/**`、`/integral/**` 等 |
 | 请求头 `Authorization` | 需登录接口：`Bearer {jwt}`，与 user-service / system-service 一致 |
 | 统一响应 | `R<T>`：`code`、`msg`、`data`（见下文） |
 
@@ -34,6 +34,9 @@
 | 3004 | 资源已存在 |
 | 3201 | 该分类下存在上架或已下单商品，无法删除 |
 | 3202 | 当前商品状态不允许该操作 |
+| 3203 | 积分不足 |
+| 3204 | 当前订单状态不允许该操作 |
+| 3205 | 不能购买自己的商品 |
 
 更多业务码见：[ResultCode.java](../../../second-hand-trading-platform-common/second-hand-trading-platform-common-core/src/main/java/com/zxj/common/core/enums/ResultCode.java)。
 
@@ -89,7 +92,23 @@
 | [goods-up.md](./goods-up.md) | PUT | `/api/friend/trade/goods/up` | `/goods/up` |
 | [goods-down.md](./goods-down.md) | PUT | `/api/friend/trade/goods/down` | `/goods/down` |
 
-### 2.5 商品（内部，供 system / 直连调用）
+### 2.4 订单（C 端）
+
+| 文档 | 方法 | 网关路径 | 下游路径 |
+|------|------|----------|----------|
+| [order-create.md](./order-create.md) | POST | `/api/friend/trade/order/create` | `/order/create` |
+| [order-list.md](./order-list.md) | GET | `/api/friend/trade/order/list` | `/order/list` |
+| [order-detail.md](./order-detail.md) | GET | `/api/friend/trade/order/detail/{orderId}` | `/order/detail/{orderId}` |
+| [order-confirm.md](./order-confirm.md) | PUT | `/api/friend/trade/order/confirm/{orderId}` | `/order/confirm/{orderId}` |
+
+### 2.5 积分（C 端）
+
+| 文档 | 方法 | 网关路径 | 下游路径 |
+|------|------|----------|----------|
+| [integral-balance.md](./integral-balance.md) | GET | `/api/friend/trade/integral/balance` | `/integral/balance` |
+| [integral-records.md](./integral-records.md) | GET | `/api/friend/trade/integral/records` | `/integral/records` |
+
+### 2.6 商品（内部，供 system / 直连调用）
 
 | 文档 | 方法 | 下游路径 |
 |------|------|----------|
@@ -100,7 +119,7 @@
 | [inner-goods-delete.md](./inner-goods-delete.md) | DELETE | `/inner/goods/delete` |
 | [inner-goods-status.md](./inner-goods-status.md) | PUT | `/inner/goods/status` |
 
-### 2.5 积分（内部，供 user-service）
+### 2.7 积分（内部，供 user-service）
 
 | 文档 | 方法 | 下游路径 |
 |------|------|----------|
@@ -126,6 +145,7 @@ flowchart LR
 ```
 
 - **浏览**：可先拉分类，再按 `categoryId` 拉上架商品列表，再查详情。
+- **下单/收货**：`order/create` 冻结积分并生成订单；`order/confirm/{orderId}` 由买家确认收货后完成积分划转与流水（均与 **user-service** 实名校验配合，需携带同一 `Authorization`）。
 - **发布/上架**：`publish`、`up` 会调用 **user-service** `GET /inner/certification/validate`（需携带用户同一套 `Authorization`），未实名或账号异常会失败。
 - **编辑/删除/下架**：仅允许操作 `seller_id` 为当前登录用户的商品；**已下单**（`status=2`）不可编辑/下架/上架；**删除**仅允许 **已下架**（`status=1`）。
 

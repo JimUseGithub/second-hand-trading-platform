@@ -1,6 +1,7 @@
 package com.zxj.trade.service.integral.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.zxj.trade.domain.integral.IntegralRecordType;
 import com.zxj.trade.domain.integral.entity.IntegralRecord;
 import com.zxj.trade.domain.integral.entity.UserIntegral;
 import com.zxj.trade.mapper.integral.IntegralRecordMapper;
@@ -15,7 +16,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class IntegralServiceImpl implements IIntegralService {
 
     private static final int CERTIFICATION_REWARD_AMOUNT = 1000;
-    private static final int CERTIFICATION_REWARD_TYPE = 1;
 
     private final UserIntegralMapper userIntegralMapper;
     private final IntegralRecordMapper integralRecordMapper;
@@ -30,7 +30,7 @@ public class IntegralServiceImpl implements IIntegralService {
         Long rewarded = integralRecordMapper.selectCount(
                 Wrappers.<IntegralRecord>lambdaQuery()
                         .eq(IntegralRecord::getUserId, userId)
-                        .eq(IntegralRecord::getType, CERTIFICATION_REWARD_TYPE)
+                        .eq(IntegralRecord::getType, IntegralRecordType.CERTIFICATION_REWARD)
         );
         if (rewarded != null && rewarded > 0) {
             return true;
@@ -62,7 +62,7 @@ public class IntegralServiceImpl implements IIntegralService {
 
         IntegralRecord record = new IntegralRecord();
         record.setUserId(userId);
-        record.setType(CERTIFICATION_REWARD_TYPE);
+        record.setType(IntegralRecordType.CERTIFICATION_REWARD);
         record.setAmount(CERTIFICATION_REWARD_AMOUNT);
         record.setBalance(newBalance);
         record.setRemark("实名认证赠送");

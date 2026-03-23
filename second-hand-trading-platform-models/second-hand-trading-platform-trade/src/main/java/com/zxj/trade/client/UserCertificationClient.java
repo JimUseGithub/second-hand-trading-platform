@@ -1,5 +1,6 @@
 package com.zxj.trade.client;
 
+import com.zxj.api.trade.client.UserCertificationValidateFeignClient;
 import com.zxj.common.core.domain.R;
 import com.zxj.common.core.enums.ResultCode;
 import com.zxj.common.security.exception.ServiceException;

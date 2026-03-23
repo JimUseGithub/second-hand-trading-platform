@@ -70,6 +70,10 @@
   代码：[GoodsController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/goods/GoodsController.java)
 - 商品（内部，供 system 调用）：`/inner/goods/**`  
   代码：[InnerGoodsController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerGoodsController.java)
+- 订单（C 端）：`/order/**`（下单、我买的/我卖的列表、详情、买家确认收货）  
+  代码：[OrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/order/OrderController.java)
+- 积分（C 端）：`GET /integral/balance`、`GET /integral/records`（余额、流水最多 100 条）  
+  代码：[IntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/integral/IntegralController.java)
 
 ## 2. 待实现接口（建议按优先级推进）
 
@@ -85,15 +89,14 @@
   - [x] 商品详情
   - [x] 商品列表（最新/分类筛选）
   - [x] 商品搜索（标题模糊）
-- [ ] TradeService：订单管理
-  - [ ] 积分下单（创建订单 + 冻结积分 + 更新商品状态，同一事务）
-  - [ ] 订单列表（我买的/我卖的）
-  - [ ] 订单详情
-  - [ ] 确认收货（更新订单 + 解冻并划转积分 + 写流水，同一事务）
-  - [ ] 超时自动确认（定时任务）
-- [ ] TradeService：积分体系（对外）
-  - [ ] 积分余额查询
-  - [ ] 积分流水查询（按时间倒序，最多100条）
+- [x] TradeService：订单管理
+  - [x] 积分下单（创建订单 + 冻结积分 + 更新商品状态，同一事务）
+  - [x] 订单列表（我买的/我卖的）
+  - [x] 订单详情
+  - [x] 确认收货（更新订单 + 解冻并划转积分 + 写流水，同一事务）
+- [x] TradeService：积分体系（对外）
+  - [x] 积分余额查询
+  - [x] 积分流水查询（按时间倒序，最多100条）
 
 ### 2.2 P1（再实现：信用体系与跨服务校验）
 

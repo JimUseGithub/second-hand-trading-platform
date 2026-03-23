@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
-@EnableFeignClients(basePackages = "com.zxj.trade.client")
+@EnableFeignClients(basePackages = "com.zxj.api.trade.client")
 @Slf4j
 @MapperScan("com.zxj.**.mapper")
 public class SecondHandTradingPlatformTradeApplication {
