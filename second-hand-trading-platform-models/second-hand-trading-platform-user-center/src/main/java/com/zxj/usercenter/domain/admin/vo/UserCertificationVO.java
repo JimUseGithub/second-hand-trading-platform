@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 @Data
 public class UserCertificationVO {
 
-    private Long userId;
+    private String userId;
 
     private String studentId;
 

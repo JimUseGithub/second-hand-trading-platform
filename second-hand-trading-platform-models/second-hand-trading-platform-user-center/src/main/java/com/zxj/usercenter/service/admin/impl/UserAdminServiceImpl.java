@@ -65,6 +65,7 @@ public class UserAdminServiceImpl implements IUserAdminService {
 
         List<UserAdminListVO> list = users.stream().map(u -> {
             UserAdminListVO vo = BeanUtil.copyProperties(u, UserAdminListVO.class);
+            vo.setUserId(u.getUserId() == null ? null : String.valueOf(u.getUserId()));
             UserCertification cert = certMap.get(u.getUserId());
             vo.setCertificationStatus(cert == null ? null : cert.getAuditStatus());
             return vo;
@@ -82,7 +83,9 @@ public class UserAdminServiceImpl implements IUserAdminService {
         if (cert == null) {
             throw new ServiceException(ResultCode.FAILED_NOT_EXISTS);
         }
-        return BeanUtil.copyProperties(cert, UserCertificationVO.class);
+        UserCertificationVO vo = BeanUtil.copyProperties(cert, UserCertificationVO.class);
+        vo.setUserId(cert.getUserId() == null ? null : String.valueOf(cert.getUserId()));
+        return vo;
     }
 
     @Override

@@ -16,7 +16,7 @@ DTO：[UserCertificationAuditDTO.java](../../../second-hand-trading-platform-mod
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| userId | number | 是 | 用户 id | `5001` |
+| userId | string | 是 | 用户 id | `"5001"` |
 | auditStatus | number | 是 | 1～2（通过/驳回等，以服务实现为准） | `1` |
 | auditReason | string | 否 | 驳回原因等 | `照片不清晰` |
 

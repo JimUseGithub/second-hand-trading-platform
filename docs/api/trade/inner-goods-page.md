@@ -17,11 +17,11 @@
 | Authorization | Header string | 是 | `Bearer {管理员token}` | `Bearer ...` |
 | pageNo | number | 否 | 默认 1 | `1` |
 | pageSize | number | 否 | 默认 20 | `10` |
-| categoryId | number | 否 | 分类筛选 | `1001` |
+| categoryId | string | 否 | 分类筛选 | `"1001"` |
 | keyword | string | 否 | 标题模糊 | `教材` |
 | status | number | 否 | 0 上架 / 1 下架 / 2 已下单 | `0` |
 | source | number | 否 | 1 用户 / 2 官方 | `2` |
-| sellerId | number | 否 | 卖家用户 id | `5001` |
+| sellerId | string | 否 | 卖家用户 id | `"5001"` |
 
 ## 3. 响应结构
 

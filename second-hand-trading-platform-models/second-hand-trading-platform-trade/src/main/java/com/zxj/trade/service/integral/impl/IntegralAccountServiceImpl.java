@@ -49,6 +49,10 @@ public class IntegralAccountServiceImpl implements IIntegralAccountService {
         if (rows == null || rows.isEmpty()) {
             return Collections.emptyList();
         }
-        return BeanUtil.copyToList(rows, IntegralRecordItemVO.class);
+        return rows.stream().map(r -> {
+            IntegralRecordItemVO vo = BeanUtil.copyProperties(r, IntegralRecordItemVO.class);
+            vo.setId(r.getId() == null ? null : String.valueOf(r.getId()));
+            return vo;
+        }).toList();
     }
 }

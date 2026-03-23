@@ -16,7 +16,7 @@ DTO：[UserStatusUpdateDTO.java](../../../second-hand-trading-platform-models/se
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| userId | number | 是 | 用户 id | `5001` |
+| userId | string | 是 | 用户 id | `"5001"` |
 | status | number | 是 | 0～1（禁用/启用等语义以服务为准） | `1` |
 
 ## 3. 响应结构

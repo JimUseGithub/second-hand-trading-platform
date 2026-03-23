@@ -22,7 +22,7 @@ DTO：`TradeGoodsCategoryEditDTO`
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| categoryId | number | 是 | 分类 id | `1001` |
+| categoryId | string | 是 | 分类 id | `"1001"` |
 | name | string | 是 | 新名称，最多 4 字符 | `教辅` |
 | sort | number | 是 | 新排序值 | `2` |
 

@@ -22,8 +22,8 @@ DTO：[GoodsEditDTO.java](../../../second-hand-trading-platform-models/second-ha
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| goodsId | number | 是 | 要编辑的商品 id | `20001` |
-| categoryId | number | 是 | 分类 id | `1001` |
+| goodsId | string | 是 | 要编辑的商品 id | `"20001"` |
+| categoryId | string | 是 | 分类 id | `"1001"` |
 | title | string | 是 | 10～30 字符 | `高等数学教材九成新转让包邮` |
 | conditionLevel | number | 是 | 1～10 | `3` |
 | price | number | 是 | ≥1 | `45` |

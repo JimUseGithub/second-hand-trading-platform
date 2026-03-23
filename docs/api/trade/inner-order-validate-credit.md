@@ -14,8 +14,8 @@
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------|------|------|
-| orderId | number | 是 | 订单 id |
-| raterId | number | 是 | 评价人用户 id |
+| orderId | string | 是 | 订单 id |
+| raterId | string | 是 | 评价人用户 id |
 
 ## 3. 业务规则
 

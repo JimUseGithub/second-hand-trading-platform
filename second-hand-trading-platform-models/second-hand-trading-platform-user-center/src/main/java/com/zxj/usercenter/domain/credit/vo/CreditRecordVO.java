@@ -7,11 +7,11 @@ import java.time.LocalDateTime;
 @Data
 public class CreditRecordVO {
 
-    private Long id;
+    private String id;
 
-    private Long orderId;
+    private String orderId;
 
-    private Long raterId;
+    private String raterId;
 
     private Integer type;
 

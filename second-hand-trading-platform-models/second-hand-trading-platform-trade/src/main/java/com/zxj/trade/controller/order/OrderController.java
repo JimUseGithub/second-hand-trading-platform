@@ -38,10 +38,10 @@ public class OrderController {
     @PostMapping("/create")
     @Operation(summary = "积分下单（冻结积分+创建订单+商品已下单，同一事务）")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "jwt token", required = true, in = ParameterIn.HEADER)
-    public R<Long> create(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+    public R<String> create(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
                         @Valid @RequestBody OrderCreateDTO dto) {
         long uid = ordinaryUserSupport.requireOrdinaryUserId();
-        Long orderId = orderService.placeOrder(token, uid, dto);
+        String orderId = orderService.placeOrder(token, uid, dto);
         return R.ok(orderId);
     }
 

@@ -7,8 +7,8 @@ import java.time.LocalDateTime;
 @Data
 public class GoodsListItemVO {
 
-    private Long goodsId;
-    private Long categoryId;
+    private String goodsId;
+    private String categoryId;
     private String categoryName;
     private String title;
     private Integer conditionLevel;

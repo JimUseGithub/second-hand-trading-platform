@@ -34,7 +34,11 @@ public class GoodsCategoryServiceImpl implements IGoodsCategoryService {
                         .orderByAsc(GoodsCategory::getSort)
                         .orderByAsc(GoodsCategory::getCategoryId)
         );
-        return BeanUtil.copyToList(list, GoodsCategoryVO.class);
+        return list.stream().map(c -> {
+            GoodsCategoryVO vo = BeanUtil.copyProperties(c, GoodsCategoryVO.class);
+            vo.setCategoryId(c.getCategoryId() == null ? null : String.valueOf(c.getCategoryId()));
+            return vo;
+        }).toList();
     }
 
     @Override

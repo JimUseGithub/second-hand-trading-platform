@@ -17,7 +17,7 @@
 |--------|------|------|------|--------|
 | pageNo | number | 否 | 页码，默认 1，最小 1 | `1` |
 | pageSize | number | 否 | 每页条数，默认 20，最小 1 | `10` |
-| categoryId | number | 否 | 按分类筛选 | `1001` |
+| categoryId | string | 否 | 按分类筛选 | `"1001"` |
 | keyword | string | 否 | 标题模糊匹配 | `教材` |
 
 ## 3. 响应结构

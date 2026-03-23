@@ -23,7 +23,7 @@ DTO：[OrderCreateDTO.java](../../../second-hand-trading-platform-models/second-
 
 | 字段 | 类型 | 必填 | 说明 |
 |------|------|------|------|
-| goodsId | number | 是 | 须为「上架」且未被下单；不能买自己的商品 |
+| goodsId | string | 是 | 须为「上架」且未被下单；不能买自己的商品 |
 
 ## 3. 响应结构
 

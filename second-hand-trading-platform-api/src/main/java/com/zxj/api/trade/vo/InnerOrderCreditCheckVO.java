@@ -8,11 +8,11 @@ import lombok.Data;
 @Data
 public class InnerOrderCreditCheckVO {
 
-    private Long orderId;
+    private String orderId;
 
-    private Long raterId;
+    private String raterId;
 
-    private Long rateeId;
+    private String rateeId;
 
     private Integer status;
 }

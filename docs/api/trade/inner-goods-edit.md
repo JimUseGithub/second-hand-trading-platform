@@ -16,8 +16,8 @@ DTO：[InnerGoodsEditDTO.java](../../../second-hand-trading-platform-models/seco
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| goodsId | number | 是 | 商品 id | `20001` |
-| categoryId | number | 是 | 分类 id | `1001` |
+| goodsId | string | 是 | 商品 id | `"20001"` |
+| categoryId | string | 是 | 分类 id | `"1001"` |
 | title | string | 是 | 10～30 字符 | `官方活动标题更新样例文案` |
 | conditionLevel | number | 是 | 1～10 | `5` |
 | price | number | 是 | ≥1 | `2` |
@@ -25,7 +25,7 @@ DTO：[InnerGoodsEditDTO.java](../../../second-hand-trading-platform-models/seco
 | tradeType | number | 是 | 1 或 2 | `1` |
 | images | array[string] | 是 | 1～5 张 | `["file/official/1.jpg"]` |
 | source | number | 是 | 1 或 2 | `2` |
-| sellerId | number | 条件 | source=1 时必填 | `5001` |
+| sellerId | string | 条件 | source=1 时必填 | `"5001"` |
 
 ## 3. 业务规则
 

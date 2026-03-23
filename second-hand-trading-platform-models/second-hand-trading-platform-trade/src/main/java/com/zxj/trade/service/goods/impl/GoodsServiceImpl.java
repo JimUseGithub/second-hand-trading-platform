@@ -353,6 +353,9 @@ public class GoodsServiceImpl implements IGoodsService {
 
     private GoodsDetailVO toDetailVo(Goods g) {
         GoodsDetailVO vo = BeanUtil.copyProperties(g, GoodsDetailVO.class);
+        vo.setGoodsId(g.getGoodsId() == null ? null : String.valueOf(g.getGoodsId()));
+        vo.setSellerId(g.getSellerId() == null ? null : String.valueOf(g.getSellerId()));
+        vo.setCategoryId(g.getCategoryId() == null ? null : String.valueOf(g.getCategoryId()));
         GoodsCategory cat = goodsCategoryMapper.selectById(g.getCategoryId());
         vo.setCategoryName(cat == null ? null : cat.getName());
         List<GoodsImage> imgs = goodsImageMapper.selectList(
@@ -377,6 +380,8 @@ public class GoodsServiceImpl implements IGoodsService {
         List<GoodsListItemVO> vos = new ArrayList<>();
         for (Goods g : list) {
             GoodsListItemVO vo = BeanUtil.copyProperties(g, GoodsListItemVO.class);
+            vo.setGoodsId(g.getGoodsId() == null ? null : String.valueOf(g.getGoodsId()));
+            vo.setCategoryId(g.getCategoryId() == null ? null : String.valueOf(g.getCategoryId()));
             vo.setCategoryName(catNames.get(g.getCategoryId()));
             vo.setCoverImage(covers.get(g.getGoodsId()));
             vos.add(vo);

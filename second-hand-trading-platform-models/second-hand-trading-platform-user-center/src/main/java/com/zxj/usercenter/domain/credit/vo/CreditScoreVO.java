@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class CreditScoreVO {
 
-    private Long userId;
+    private String userId;
 
     private Integer creditScore;
 }

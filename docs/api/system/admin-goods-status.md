@@ -22,7 +22,7 @@ DTO：`TradeInnerGoodsStatusDTO`
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| goodsId | number | 是 | 商品 id | `20001` |
+| goodsId | string | 是 | 商品 id | `"20001"` |
 | status | number | 是 | **仅允许 0 上架 或 1 下架** | `1` |
 
 ## 4. 业务规则

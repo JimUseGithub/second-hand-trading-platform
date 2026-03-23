@@ -56,7 +56,7 @@ public class OrderServiceImpl implements IOrderService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Long placeOrder(String authorizationHeader, long buyerId, OrderCreateDTO dto) {
+    public String placeOrder(String authorizationHeader, long buyerId, OrderCreateDTO dto) {
         userCertificationClient.assertCertified(authorizationHeader);
         Long goodsId = dto.getGoodsId();
         if (goodsId == null) {
@@ -99,7 +99,7 @@ public class OrderServiceImpl implements IOrderService {
         if (goodsMapper.updateById(goods) <= 0) {
             throw new ServiceException(ResultCode.ERROR);
         }
-        return order.getOrderId();
+        return String.valueOf(order.getOrderId());
     }
 
     @Override
@@ -131,6 +131,10 @@ public class OrderServiceImpl implements IOrderService {
         List<OrderListItemVO> vos = new ArrayList<>();
         for (TradeOrder o : list) {
             OrderListItemVO vo = BeanUtil.copyProperties(o, OrderListItemVO.class);
+            vo.setOrderId(o.getOrderId() == null ? null : String.valueOf(o.getOrderId()));
+            vo.setGoodsId(o.getGoodsId() == null ? null : String.valueOf(o.getGoodsId()));
+            vo.setBuyerId(o.getBuyerId() == null ? null : String.valueOf(o.getBuyerId()));
+            vo.setSellerId(o.getSellerId() == null ? null : String.valueOf(o.getSellerId()));
             vo.setGoodsTitle(titles.get(o.getGoodsId()));
             vo.setCoverImage(covers.get(o.getGoodsId()));
             vos.add(vo);
@@ -155,6 +159,10 @@ public class OrderServiceImpl implements IOrderService {
             throw new ServiceException(ResultCode.FAILED_NOT_EXISTS);
         }
         OrderDetailVO vo = BeanUtil.copyProperties(order, OrderDetailVO.class);
+        vo.setOrderId(order.getOrderId() == null ? null : String.valueOf(order.getOrderId()));
+        vo.setGoodsId(order.getGoodsId() == null ? null : String.valueOf(order.getGoodsId()));
+        vo.setBuyerId(order.getBuyerId() == null ? null : String.valueOf(order.getBuyerId()));
+        vo.setSellerId(order.getSellerId() == null ? null : String.valueOf(order.getSellerId()));
         vo.setTitle(g.getTitle());
         vo.setConditionLevel(g.getConditionLevel());
         vo.setDetail(g.getDetail());
@@ -271,9 +279,9 @@ public class OrderServiceImpl implements IOrderService {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
         InnerOrderCreditCheckVO vo = new InnerOrderCreditCheckVO();
-        vo.setOrderId(order.getOrderId());
-        vo.setRaterId(raterId);
-        vo.setRateeId(rateeId);
+        vo.setOrderId(String.valueOf(order.getOrderId()));
+        vo.setRaterId(String.valueOf(raterId));
+        vo.setRateeId(String.valueOf(rateeId));
         vo.setStatus(order.getStatus());
         return vo;
     }

@@ -12,7 +12,7 @@ public interface IOrderService {
     /**
      * 积分下单：校验 + 创建订单 + 冻结积分 + 商品置为已下单，同一事务。
      */
-    Long placeOrder(String authorizationHeader, long buyerId, OrderCreateDTO dto);
+    String placeOrder(String authorizationHeader, long buyerId, OrderCreateDTO dto);
 
     PageVO<OrderListItemVO> pageMyOrders(long userId, OrderListQueryDTO query);
 

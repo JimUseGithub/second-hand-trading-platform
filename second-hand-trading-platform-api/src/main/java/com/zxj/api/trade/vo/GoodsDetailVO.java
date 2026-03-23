@@ -8,9 +8,9 @@ import java.util.List;
 @Data
 public class GoodsDetailVO {
 
-    private Long goodsId;
-    private Long sellerId;
-    private Long categoryId;
+    private String goodsId;
+    private String sellerId;
+    private String categoryId;
     private String categoryName;
     private String title;
     private Integer conditionLevel;

@@ -22,7 +22,7 @@ DTO：[InnerGoodsAddDTO.java](../../../second-hand-trading-platform-models/secon
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| categoryId | number | 是 | 分类 id | `1001` |
+| categoryId | string | 是 | 分类 id | `"1001"` |
 | title | string | 是 | 10～30 字符 | `官方二手书回收活动说明` |
 | conditionLevel | number | 是 | 1～10 | `5` |
 | price | number | 是 | 积分价格，须 ≥1 | `1` |
@@ -30,7 +30,7 @@ DTO：[InnerGoodsAddDTO.java](../../../second-hand-trading-platform-models/secon
 | tradeType | number | 是 | 1 或 2 | `1` |
 | images | array[string] | 是 | 1～5 张 | `["file/official/1.jpg"]` |
 | source | number | 是 | 1 普通（须 sellerId）/ 2 官方 | `2` |
-| sellerId | number | 条件 | **source=1 时必填**，指定卖家 `tb_user.user_id` | `5001` |
+| sellerId | string | 条件 | **source=1 时必填**，指定卖家 `tb_user.user_id` | `"5001"` |
 | status | number | 否 | 0 上架 / 1 下架，默认 0 | `0` |
 
 ### 官方活动（source=2）

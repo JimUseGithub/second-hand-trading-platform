@@ -27,7 +27,7 @@
   "code": 1000,
   "msg": "操作成功",
   "data": [
-    { "categoryId": 1001, "name": "教材教辅", "sort": 1 }
+    { "categoryId": "1001", "name": "教材教辅", "sort": 1 }
   ]
 }
 ```

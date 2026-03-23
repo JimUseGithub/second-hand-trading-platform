@@ -10,10 +10,10 @@ import java.util.List;
 @Schema(description = "订单详情")
 public class OrderDetailVO {
 
-    private Long orderId;
-    private Long goodsId;
-    private Long buyerId;
-    private Long sellerId;
+    private String orderId;
+    private String goodsId;
+    private String buyerId;
+    private String sellerId;
     private Integer price;
     private Integer status;
     private Integer tradeType;

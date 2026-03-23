@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Schema(description = "积分流水项")
 public class IntegralRecordItemVO {
 
-    private Long id;
+    private String id;
 
     @Schema(description = "类型：1-实名赠送 2-交易收入 3-交易支出 4-手动调整")
     private Integer type;

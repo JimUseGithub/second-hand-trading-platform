@@ -9,15 +9,15 @@ import java.time.LocalDateTime;
 @Schema(description = "订单列表项")
 public class OrderListItemVO {
 
-    private Long orderId;
-    private Long goodsId;
+    private String orderId;
+    private String goodsId;
     private String goodsTitle;
     private String coverImage;
     private Integer price;
     private Integer status;
     private Integer tradeType;
-    private Long buyerId;
-    private Long sellerId;
+    private String buyerId;
+    private String sellerId;
     private LocalDateTime createTime;
     private LocalDateTime confirmTime;
 }

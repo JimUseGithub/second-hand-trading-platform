@@ -49,7 +49,7 @@ public class CreditServiceImpl implements ICreditService {
             throw new ServiceException(ResultCode.FAILED_USER_NOT_EXISTS);
         }
         CreditScoreVO vo = new CreditScoreVO();
-        vo.setUserId(uid);
+        vo.setUserId(String.valueOf(uid));
         vo.setCreditScore(user.getCreditScore() == null ? 100 : user.getCreditScore());
         return vo;
     }
@@ -71,7 +71,8 @@ public class CreditServiceImpl implements ICreditService {
         CreditRecord row = new CreditRecord();
         row.setOrderId(dto.getOrderId());
         row.setRaterId(raterId);
-        row.setRateeId(check.getRateeId());
+        Long rateeId = parseId(check.getRateeId());
+        row.setRateeId(rateeId);
         row.setType(dto.getType());
         row.setScoreDelta(delta);
         try {
@@ -82,7 +83,7 @@ public class CreditServiceImpl implements ICreditService {
             throw new ServiceException(ResultCode.FAILED_CREDIT_ALREADY_RATED);
         }
 
-        User ratee = userMapper.selectById(check.getRateeId());
+        User ratee = userMapper.selectById(rateeId);
         if (ratee == null) {
             throw new ServiceException(ResultCode.FAILED_USER_NOT_EXISTS);
         }
@@ -103,7 +104,13 @@ public class CreditServiceImpl implements ICreditService {
         if (rows == null || rows.isEmpty()) {
             return Collections.emptyList();
         }
-        return BeanUtil.copyToList(rows, CreditRecordVO.class);
+        return rows.stream().map(r -> {
+            CreditRecordVO vo = BeanUtil.copyProperties(r, CreditRecordVO.class);
+            vo.setId(r.getId() == null ? null : String.valueOf(r.getId()));
+            vo.setOrderId(r.getOrderId() == null ? null : String.valueOf(r.getOrderId()));
+            vo.setRaterId(r.getRaterId() == null ? null : String.valueOf(r.getRaterId()));
+            return vo;
+        }).toList();
     }
 
     private InnerOrderCreditCheckVO validateOrderForCredit(Long orderId, Long raterId) {
@@ -131,5 +138,13 @@ public class CreditServiceImpl implements ICreditService {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
         return userId;
+    }
+
+    private static Long parseId(String id) {
+        try {
+            return Long.valueOf(id);
+        } catch (Exception e) {
+            throw new ServiceException(ResultCode.ERROR);
+        }
     }
 }

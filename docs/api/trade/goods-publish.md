@@ -23,7 +23,7 @@ DTO：[GoodsPublishDTO.java](../../../second-hand-trading-platform-models/second
 
 | 字段 | 类型 | 必填 | 说明 | 示例值 |
 |------|------|------|------|--------|
-| categoryId | number | 是 | 分类 id（须存在） | `1001` |
+| categoryId | string | 是 | 分类 id（须存在） | `"1001"` |
 | title | string | 是 | 标题，10～30 字符 | `高等数学教材九成新转让包邮` |
 | conditionLevel | number | 是 | 成色等级，1～10 | `3` |
 | price | number | 是 | 积分价格，≥1 | `50` |

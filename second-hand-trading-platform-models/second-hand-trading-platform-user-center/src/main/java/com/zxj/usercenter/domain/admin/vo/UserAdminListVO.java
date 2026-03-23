@@ -7,7 +7,10 @@ import java.time.LocalDateTime;
 @Data
 public class UserAdminListVO {
 
-    private Long userId;
+    /**
+     * 用户ID以字符串返回，避免前端 JS number 精度丢失。
+     */
+    private String userId;
 
     private String studentId;
 

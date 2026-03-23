@@ -15,9 +15,9 @@ import java.util.List;
 @Schema(description = "分页数据结果")
 public class PageVO<T> {
     @Schema(description = "总记录数")
-    protected Long total;  // 总记录数
+    protected String total;  // 总记录数
     @Schema(description = "总页数")
-    protected Long pages; // 总页数
+    protected String pages; // 总页数
     @Schema(description = "列表数据")
     protected List<T> list; // 列表数据
 
@@ -29,7 +29,7 @@ public class PageVO<T> {
      * @param <T> 列表元素数据类型
      */
     public static <T> PageVO<T> empty(Long total, Long pages) {
-        return new PageVO<>(total, pages, CollUtil.empty(List.class));
+        return new PageVO<>(String.valueOf(total), String.valueOf(pages), CollUtil.empty(List.class));
     }
 
     /**
@@ -38,7 +38,7 @@ public class PageVO<T> {
      * @param <T> 列表元素数据类型
      */
     public static <T> PageVO<T> empty() {
-        return new PageVO<>(0L,0L, CollUtil.empty(List.class));
+        return new PageVO<>("0", "0", CollUtil.empty(List.class));
     }
 
     /**
@@ -50,11 +50,11 @@ public class PageVO<T> {
     public  static <T> PageVO<T> of(List<T> list) {
         long total = new PageInfo<>(list).getTotal();
         Long pages = list.isEmpty() ? 0 : total / list.size() + (total % list.size() == 0 ? 0 : 1);
-        return new PageVO<>(total, pages, list);
+        return new PageVO<>(String.valueOf(total), String.valueOf(pages), list);
     }
 
     public static <T> PageVO<T> of(List<T> list, Long total) {
         Long pages = list.isEmpty() ? 0 : total / list.size() + (total % list.size() == 0 ? 0 : 1);
-        return new PageVO<>(total, pages, list);
+        return new PageVO<>(String.valueOf(total), String.valueOf(pages), list);
     }
 }
