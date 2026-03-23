@@ -1,4 +1,4 @@
-﻿package com.zxj.api.trade.vo;
+package com.zxj.api.trade.vo;
 
 import lombok.Data;
 
