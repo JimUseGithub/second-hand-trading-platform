@@ -29,7 +29,7 @@
 | code | number | 业务状态码，成功为 1000 |
 | msg | string | 提示信息 |
 | data | array \| null | 分类列表 |
-| data[].categoryId | number | 分类主键 |
+| data[].categoryId | string | 分类主键 |
 | data[].name | string | 分类名称 |
 | data[].sort | number | 排序值，越小越靠前 |
 
@@ -40,8 +40,8 @@
   "code": 1000,
   "msg": "操作成功",
   "data": [
-    { "categoryId": 1001, "name": "教材教辅", "sort": 1 },
-    { "categoryId": 1002, "name": "数码3C", "sort": 2 }
+    { "categoryId": "1001", "name": "教材教辅", "sort": 1 },
+    { "categoryId": "1002", "name": "数码3C", "sort": 2 }
   ]
 }
 ```

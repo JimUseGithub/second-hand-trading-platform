@@ -30,7 +30,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| orderId | 订单 id |
-| raterId | 评价人 id |
-| rateeId | 被评价人 id |
+| orderId | 订单 id（JSON 字符串） |
+| raterId | 评价人 id（JSON 字符串） |
+| rateeId | 被评价人 id（JSON 字符串） |
 | status | 订单状态（当前应为 1） |

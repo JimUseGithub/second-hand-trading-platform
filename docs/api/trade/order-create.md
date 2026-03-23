@@ -27,7 +27,7 @@ DTO：[OrderCreateDTO.java](../../../second-hand-trading-platform-models/second-
 
 ## 3. 响应结构
 
-`R<Long>`，`data` 为新建 `orderId`。
+`R<string>`，`data` 为新建 `orderId`（JSON 字符串）。
 
 ## 4. 常见业务码
 

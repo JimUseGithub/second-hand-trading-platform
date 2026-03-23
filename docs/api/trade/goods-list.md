@@ -36,8 +36,8 @@
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| goodsId | number | 商品 id |
-| categoryId | number | 分类 id |
+| goodsId | string | 商品 id |
+| categoryId | string | 分类 id |
 | categoryName | string | 分类名称 |
 | title | string | 标题 |
 | conditionLevel | number | 成色等级 |
@@ -59,8 +59,8 @@
     "pages": 1,
     "list": [
       {
-        "goodsId": 20001,
-        "categoryId": 1001,
+        "goodsId": "20001",
+        "categoryId": "1001",
         "categoryName": "教材教辅",
         "title": "高等数学教材九成新转让",
         "conditionLevel": 3,

@@ -23,9 +23,9 @@
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| id | number | 记录 id |
-| orderId | number | 订单 id |
-| raterId | number | 评价人 id |
+| id | string | 记录 id |
+| orderId | string | 订单 id |
+| raterId | string | 评价人 id |
 | type | number | 1 好评 / 2 差评 |
 | scoreDelta | number | 分数变动（+5/-10） |
 | createTime | string | 评价时间 |

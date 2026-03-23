@@ -23,9 +23,9 @@
 
 | 字段路径 | 类型 | 说明 |
 |----------|------|------|
-| data.goodsId | number | 商品 id |
-| data.sellerId | number | 卖家用户 id |
-| data.categoryId | number | 分类 id |
+| data.goodsId | string | 商品 id |
+| data.sellerId | string | 卖家用户 id |
+| data.categoryId | string | 分类 id |
 | data.categoryName | string | 分类名称 |
 | data.title | string | 标题 |
 | data.conditionLevel | number | 成色 |
@@ -45,9 +45,9 @@
   "code": 1000,
   "msg": "操作成功",
   "data": {
-    "goodsId": 20001,
-    "sellerId": 5001,
-    "categoryId": 1001,
+    "goodsId": "20001",
+    "sellerId": "5001",
+    "categoryId": "1001",
     "categoryName": "教材教辅",
     "title": "高等数学教材九成新转让",
     "conditionLevel": 3,

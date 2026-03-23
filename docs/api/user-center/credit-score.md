@@ -17,5 +17,5 @@
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| userId | number | 当前用户 id |
+| userId | string | 当前用户 id |
 | creditScore | number | 当前信用分 |
