@@ -9,11 +9,11 @@
 | 方法 | `GET` |
 | 路径 | `/inner/integral/admin/records` |
 | Header | `Authorization: Bearer {管理员 token}` |
-| Query | `userId`（必填），`limit`（可选，默认 100，最大 500） |
+| Query | `userId`（必填），`pageNo`、`pageSize`（分页参数，沿用 `PageQuery`） |
 
 ## 响应
 
-`R<List<IntegralRecordItemVO>>`，字段与 C 端积分中心接口一致（`id/type/amount/balance/remark/createTime`）。
+`R<PageVO<IntegralRecordItemVO>>`，字段与 C 端积分中心接口一致（`id/type/amount/balance/remark/createTime`）。
 
 Feign：`com.zxj.api.trade.client.TradeIntegralFeignClient#adminRecords`
 

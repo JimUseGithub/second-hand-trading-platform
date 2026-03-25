@@ -2,11 +2,14 @@ package com.zxj.api.trade.client;
 
 import com.zxj.api.trade.dto.InnerIntegralBatchBalanceDTO;
 import com.zxj.api.trade.dto.InnerIntegralManualAdjustDTO;
+import com.zxj.api.trade.dto.InnerIntegralRecordsPageQueryDTO;
 import com.zxj.api.trade.vo.IntegralBalanceVO;
 import com.zxj.api.trade.vo.IntegralRecordItemVO;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
+import com.zxj.common.core.domain.vo.PageVO;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.cloud.openfeign.SpringQueryMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -35,7 +38,6 @@ public interface TradeIntegralFeignClient {
                                                    @RequestBody InnerIntegralBatchBalanceDTO dto);
 
     @GetMapping("/admin/records")
-    R<List<IntegralRecordItemVO>> adminRecords(@RequestHeader(HttpConstants.AUTHENTICATION) String authorization,
-                                               @RequestParam("userId") Long userId,
-                                               @RequestParam(value = "limit", required = false) Integer limit);
+    R<PageVO<IntegralRecordItemVO>> adminRecords(@RequestHeader(HttpConstants.AUTHENTICATION) String authorization,
+                                                 @SpringQueryMap InnerIntegralRecordsPageQueryDTO query);
 }

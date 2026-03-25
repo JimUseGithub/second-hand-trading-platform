@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.zxj.api.trade.client.TradeIntegralFeignClient;
 import com.zxj.api.trade.dto.InnerIntegralBatchBalanceDTO;
 import com.zxj.api.trade.dto.InnerIntegralManualAdjustDTO;
+import com.zxj.api.trade.dto.InnerIntegralRecordsPageQueryDTO;
 import com.zxj.api.trade.vo.IntegralBalanceVO;
 import com.zxj.api.trade.vo.IntegralRecordItemVO;
 import com.zxj.api.user.client.UserManagementFeignClient;
@@ -115,11 +116,10 @@ public class AdminIntegralController {
     @GetMapping("/records")
     @Operation(summary = "积分流水查询（按用户ID筛选）")
     @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt token", required = true, in = ParameterIn.HEADER)
-    public R<List<IntegralRecordItemVO>> records(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
-                                                 @RequestParam("userId") Long userId,
-                                                 @RequestParam(value = "limit", required = false) Integer limit) {
+    public R<PageVO<IntegralRecordItemVO>> records(@RequestHeader(value = HttpConstants.AUTHENTICATION, required = false) String token,
+                                                   @Valid InnerIntegralRecordsPageQueryDTO query) {
         String auth = resolveAuthorization(token);
-        return tradeIntegralFeignClient.adminRecords(auth, userId, limit);
+        return tradeIntegralFeignClient.adminRecords(auth, query);
     }
 
     private String resolveAuthorization(String authorizationHeader) {
