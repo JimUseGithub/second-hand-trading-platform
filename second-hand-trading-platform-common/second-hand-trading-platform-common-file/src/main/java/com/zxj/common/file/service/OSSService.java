@@ -146,7 +146,6 @@ public class OSSService {
             ossResult.setSuccess(true);
             String fullUrl = buildPublicUrl(key);
             ossResult.setName(fullUrl);
-            ossResult.setUrl(fullUrl);
         }
         return ossResult;
     }

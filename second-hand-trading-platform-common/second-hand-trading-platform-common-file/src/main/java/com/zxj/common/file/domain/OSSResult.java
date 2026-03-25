@@ -19,12 +19,6 @@ public class OSSResult {
     private String name;
 
     /**
-     * 与 {@link #name} 相同，便于语义区分；任选其一即可。
-     */
-    @Schema(description = "完整图片 URL，与 name 一致")
-    private String url;
-
-    /**
      * 对象状态：true成功，false失败
      */
     @Schema(description = "对象状态：true成功，false失败")
