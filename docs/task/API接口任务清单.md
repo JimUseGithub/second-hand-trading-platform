@@ -28,6 +28,12 @@
 - 数据概览：`GET /api/system/dashboard/overview`（下游：`/dashboard/overview`；聚合 user-service、trade-service）  
 代码：[AdminDashboardController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminDashboardController.java)  
 文档：[admin-dashboard-overview.md](../api/system/admin-dashboard-overview.md)
+- 用户管理（聚合）：`/api/system/user/**` → user-service `/inner/user/**`；写审计见 `tb_sys_operation`  
+代码：[AdminUserController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminUserController.java)
+- 订单查询（聚合）：`GET /api/system/order/page`、`GET /api/system/order/detail/{orderId}` → trade `/inner/order/admin/**`  
+代码：[AdminOrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminOrderController.java)
+- 积分手动调整（聚合）：`POST /api/system/integral/adjust` → trade `/inner/integral/admin/adjust`；成功写审计  
+代码：[AdminIntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminIntegralController.java)
 
 ### 1.2 UserCenterService（网关前缀 `/api/friend/user/`）
 
@@ -85,6 +91,10 @@
   代码：[IntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/integral/IntegralController.java)
 - 订单校验（内部，供 user-service 评价前校验）：`GET /inner/order/validate-credit`  
   代码：[InnerOrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerOrderController.java)
+- 订单管理（内部，供 system-service）：`GET /inner/order/admin/page`、`GET /inner/order/admin/detail/{orderId}`  
+  代码：[InnerOrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerOrderController.java)
+- 积分手动调整（内部，供 system-service）：`POST /inner/integral/admin/adjust`  
+  代码：[InnerIntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerIntegralController.java)
 - 数据统计（内部，供 system-service 概览）：`GET /inner/stats/overview`  
   代码：[InnerStatsController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerStatsController.java)
 
@@ -123,18 +133,22 @@
 
 - [x] SystemService：数据概览（用户数、商品数、订单数、积分流水概览）  
   网关：`GET /api/system/dashboard/overview`；代码：[AdminDashboardController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminDashboardController.java)
-- SystemService：用户管理（对外接口；内部调用 user-service `/inner/user/**`）
-  - 用户列表查询
-  - 账号禁用/启用
-  - 实名认证详情查看
-  - 实名认证审核
+- [x] SystemService：用户管理（对外接口；内部调用 user-service `/inner/user/**`）  
+  网关前缀 `/api/system/user/**`（`AdminUserController` 聚合 + 状态/审核/调分审计）；内部接口仍见 user-service `/inner/user/**`
+  - [x] 用户列表查询
+  - [x] 账号禁用/启用
+  - [x] 实名认证详情查看
+  - [x] 实名认证审核
 - [x] SystemService：分类管理（对外接口；内部调用 trade-service）  
   代码：[AdminGoodsCategoryController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsCategoryController.java)
 - [x] SystemService：商品管理（对外接口；内部调用 trade-service `/inner/goods/**`）  
   代码：[AdminGoodsController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsController.java)
-- SystemService：订单管理（对外接口；内部调用 trade-service）
-- SystemService：积分手动调整（对外接口；内部调用 trade-service）
-- SystemService：管理员操作记录（写入 `tb_sys_operation`，审计“审核/禁用/调分”等）
+- [x] SystemService：订单管理（对外接口；内部调用 trade-service）  
+  网关：`GET /api/system/order/page`、`GET /api/system/order/detail/{orderId}`；代码：[AdminOrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminOrderController.java)；trade：`/inner/order/admin/**`
+- [x] SystemService：积分手动调整（对外接口；内部调用 trade-service）  
+  网关：`POST /api/system/integral/adjust`；代码：[AdminIntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminIntegralController.java)；trade：`POST /inner/integral/admin/adjust`
+- [x] SystemService：管理员操作记录（写入 `tb_sys_operation`，审计「审核/禁用/调分」等）  
+  代码：[SysOperationRecorder](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/service/audit/SysOperationRecorder.java)、[AdminUserController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminUserController.java)（`USER_STATUS`、`CERTIFICATION_AUDIT`）、[AdminIntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminIntegralController.java)（`INTEGRAL_MANUAL`）
 
 ## 3. 先后关系（依赖链）
 

@@ -1,7 +1,7 @@
 package com.zxj.system.integration.user;
 
 import cn.hutool.core.util.StrUtil;
-import com.zxj.api.user.client.InnerUserStatsFeignClient;
+import com.zxj.api.user.client.UserManagementFeignClient;
 import com.zxj.api.user.vo.UserStatsOverviewVO;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
@@ -16,7 +16,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 @RequiredArgsConstructor
 public class UserCenterServiceClient {
 
-    private final InnerUserStatsFeignClient innerUserStatsFeignClient;
+    private final UserManagementFeignClient userManagementFeignClient;
 
     private String resolveAuthorization(String authorizationHeader) {
         if (StrUtil.isNotBlank(authorizationHeader)) {
@@ -30,6 +30,6 @@ public class UserCenterServiceClient {
     }
 
     public R<UserStatsOverviewVO> statsOverview(String authorizationHeader) {
-        return innerUserStatsFeignClient.overview(resolveAuthorization(authorizationHeader));
+        return userManagementFeignClient.statsOverview(resolveAuthorization(authorizationHeader));
     }
 }

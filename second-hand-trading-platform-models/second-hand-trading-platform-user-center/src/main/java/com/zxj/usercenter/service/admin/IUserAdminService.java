@@ -1,12 +1,12 @@
 package com.zxj.usercenter.service.admin;
 
-import com.zxj.common.core.domain.vo.PageVO;
-import com.zxj.usercenter.domain.admin.dto.UserAdminQueryDTO;
-import com.zxj.usercenter.domain.admin.dto.UserCertificationAuditDTO;
-import com.zxj.usercenter.domain.admin.dto.UserStatusUpdateDTO;
+import com.zxj.api.user.dto.UserAdminQueryDTO;
+import com.zxj.api.user.dto.UserCertificationAuditDTO;
+import com.zxj.api.user.dto.UserStatusUpdateDTO;
+import com.zxj.api.user.vo.UserAdminListVO;
+import com.zxj.api.user.vo.UserCertificationVO;
 import com.zxj.api.user.vo.UserStatsOverviewVO;
-import com.zxj.usercenter.domain.admin.vo.UserAdminListVO;
-import com.zxj.usercenter.domain.admin.vo.UserCertificationVO;
+import com.zxj.common.core.domain.vo.PageVO;
 
 public interface IUserAdminService {
 

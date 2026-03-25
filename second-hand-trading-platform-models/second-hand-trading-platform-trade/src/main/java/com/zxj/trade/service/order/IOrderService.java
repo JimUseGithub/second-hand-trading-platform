@@ -4,6 +4,7 @@ import com.zxj.common.core.domain.vo.PageVO;
 import com.zxj.api.trade.vo.InnerOrderCreditCheckVO;
 import com.zxj.api.trade.vo.OrderDetailVO;
 import com.zxj.api.trade.vo.OrderListItemVO;
+import com.zxj.api.trade.dto.InnerOrderPageQueryDTO;
 import com.zxj.trade.domain.order.dto.OrderCreateDTO;
 import com.zxj.trade.domain.order.dto.OrderListQueryDTO;
 
@@ -16,7 +17,11 @@ public interface IOrderService {
 
     PageVO<OrderListItemVO> pageMyOrders(long userId, OrderListQueryDTO query);
 
+    PageVO<OrderListItemVO> pageAdminOrders(InnerOrderPageQueryDTO query);
+
     OrderDetailVO detail(long userId, Long orderId);
+
+    OrderDetailVO detailAdmin(Long orderId);
 
     /**
      * 买家确认收货：订单完成 + 买家解冻划出 + 卖家入账 + 双方流水，同一事务。

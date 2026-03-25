@@ -8,7 +8,7 @@
 |------|------|
 | 服务 | `second-hand-trading-platform-system`（默认端口 **9201**，见 `bootstrap.yaml`） |
 | 网关前缀 | `/api/system/` |
-| 路由裁剪 | 推荐 `StripPrefix=2`，裁剪 `/api/system` 后，下游 system 实际路径为 `/sys-user/**`、`/goods-category/**`、`/goods/**`、`/dashboard/**` 等（以网关配置为准） |
+| 路由裁剪 | 推荐 `StripPrefix=2`，裁剪 `/api/system` 后，下游 system 实际路径为 `/sys-user/**`、`/goods-category/**`、`/goods/**`、`/dashboard/**`、`/user/**`、`/order/**`、`/integral/**` 等（以网关配置为准） |
 | 鉴权 | **管理员** JWT；请求头 `Authorization: Bearer {token}` |
 | 网关行为 | 路径含 `system` 时，网关要求 token 对应身份为 **管理员**（见 `AuthFilter`） |
 | 统一响应 | `R<T>`，与 trade 一致（见 [trade/README.md](../trade/README.md#11-通用响应结构-rt)） |
@@ -76,6 +76,28 @@ flowchart LR
 |------|------|----------------|-----------------|
 | [admin-dashboard-overview.md](./admin-dashboard-overview.md) | GET | `/api/system/dashboard/overview` | `/dashboard/overview` |
 
+### 2.4 用户 `/api/system/user/**`（转发 user-service + 部分写审计）
+
+| 文档 | 方法 | 网关完整路径 | system 下游路径 |
+|------|------|----------------|-----------------|
+| [admin-user-page.md](./admin-user-page.md) | GET | `/api/system/user/page` | `/user/page` |
+| [admin-user-certification-detail.md](./admin-user-certification-detail.md) | GET | `/api/system/user/certification/{userId}` | `/user/certification/{userId}` |
+| [admin-user-status.md](./admin-user-status.md) | PUT | `/api/system/user/status` | `/user/status` |
+| [admin-user-certification-audit.md](./admin-user-certification-audit.md) | PUT | `/api/system/user/certification/audit` | `/user/certification/audit` |
+
+### 2.5 订单 `/api/system/order/**`（转发 trade-service）
+
+| 文档 | 方法 | 网关完整路径 | system 下游路径 |
+|------|------|----------------|-----------------|
+| [admin-order-page.md](./admin-order-page.md) | GET | `/api/system/order/page` | `/order/page` |
+| [admin-order-detail.md](./admin-order-detail.md) | GET | `/api/system/order/detail/{orderId}` | `/order/detail/{orderId}` |
+
+### 2.6 积分 `/api/system/integral/**`（转发 trade-service + 写审计）
+
+| 文档 | 方法 | 网关完整路径 | system 下游路径 |
+|------|------|----------------|-----------------|
+| [admin-integral-adjust.md](./admin-integral-adjust.md) | POST | `/api/system/integral/adjust` | `/integral/adjust` |
+
 ---
 
 ## 3. 关联代码
@@ -84,7 +106,11 @@ flowchart LR
 - 分类：[AdminGoodsCategoryController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsCategoryController.java)
 - 商品：[AdminGoodsController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsController.java)
 - 数据概览：[AdminDashboardController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminDashboardController.java)、[AdminDashboardService.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/service/dashboard/AdminDashboardService.java)
-- 转发封装：[TradeServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeServiceClient.java)、[UserCenterServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/user/UserCenterServiceClient.java)、[TradeStatsClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeStatsClient.java)（Feign：`com.zxj.api.trade.client.*`、`com.zxj.api.user.client.*`）
+- 用户（聚合）：[AdminUserController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminUserController.java)
+- 订单（聚合）：[AdminOrderController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminOrderController.java)
+- 积分（聚合）：[AdminIntegralController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminIntegralController.java)
+- 操作审计：[SysOperationRecorder.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/service/audit/SysOperationRecorder.java)、[SysAuditOperation.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/service/audit/SysAuditOperation.java)
+- 转发封装：[TradeServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeServiceClient.java)、[UserCenterServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/user/UserCenterServiceClient.java)、[TradeStatsClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeStatsClient.java)（Feign：`TradeOrderAdminFeignClient`、`UserManagementFeignClient`、`TradeIntegralFeignClient` 等）
 - 跨服务契约与 DTO：[second-hand-trading-platform-api](../../../second-hand-trading-platform-api/)
 
 ---

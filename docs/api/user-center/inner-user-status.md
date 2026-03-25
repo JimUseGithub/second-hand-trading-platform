@@ -1,7 +1,7 @@
 # 内部 — 更新用户状态（管理员）
 
 关联代码：[InnerUserAdminController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerUserAdminController.java)  
-DTO：[UserStatusUpdateDTO.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/domain/admin/dto/UserStatusUpdateDTO.java)
+DTO：[UserStatusUpdateDTO.java](../../../second-hand-trading-platform-api/src/main/java/com/zxj/api/user/dto/UserStatusUpdateDTO.java)
 
 ## 1. 接口说明
 

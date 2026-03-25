@@ -1,4 +1,4 @@
-package com.zxj.usercenter.domain.admin.dto;
+package com.zxj.api.user.dto;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -16,4 +16,3 @@ public class UserStatusUpdateDTO {
     @Max(1)
     private Integer status;
 }
-

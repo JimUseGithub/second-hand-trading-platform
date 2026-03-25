@@ -1,7 +1,7 @@
 # 内部 — 用户分页列表（管理员）
 
 关联代码：[InnerUserAdminController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerUserAdminController.java)  
-Query：[UserAdminQueryDTO.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/domain/admin/dto/UserAdminQueryDTO.java)
+Query：[UserAdminQueryDTO.java](../../../second-hand-trading-platform-api/src/main/java/com/zxj/api/user/dto/UserAdminQueryDTO.java)
 
 ## 1. 接口说明
 

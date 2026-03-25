@@ -1,15 +1,15 @@
-package com.zxj.usercenter.domain.admin.vo;
+package com.zxj.api.user.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Data
+@Schema(description = "管理端用户列表项")
 public class UserAdminListVO {
 
-    /**
-     * 用户ID以字符串返回，避免前端 JS number 精度丢失。
-     */
+    @Schema(description = "用户ID（字符串）")
     private String userId;
 
     private String studentId;
@@ -26,4 +26,3 @@ public class UserAdminListVO {
 
     private LocalDateTime createTime;
 }
-

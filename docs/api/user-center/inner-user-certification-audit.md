@@ -1,7 +1,7 @@
 # 内部 — 审核实名认证（管理员）
 
 关联代码：[InnerUserAdminController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerUserAdminController.java)  
-DTO：[UserCertificationAuditDTO.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/domain/admin/dto/UserCertificationAuditDTO.java)
+DTO：[UserCertificationAuditDTO.java](../../../second-hand-trading-platform-api/src/main/java/com/zxj/api/user/dto/UserCertificationAuditDTO.java)
 
 ## 1. 接口说明
 

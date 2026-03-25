@@ -1,4 +1,4 @@
-package com.zxj.usercenter.domain.admin.vo;
+package com.zxj.api.user.vo;
 
 import lombok.Data;
 
@@ -23,4 +23,3 @@ public class UserCertificationVO {
 
     private LocalDateTime createTime;
 }
-

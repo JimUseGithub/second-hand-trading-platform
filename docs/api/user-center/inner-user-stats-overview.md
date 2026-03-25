@@ -18,4 +18,4 @@
 |------|------|------|
 | userTotal | string | `tb_user` 行数 |
 
-Feign：`com.zxj.api.user.client.InnerUserStatsFeignClient`
+Feign：`com.zxj.api.user.client.UserManagementFeignClient#statsOverview`

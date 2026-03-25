@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.zxj.api.trade.dto.InnerOrderPageQueryDTO;
 import com.zxj.api.trade.vo.InnerOrderCreditCheckVO;
 import com.zxj.api.trade.vo.OrderDetailVO;
 import com.zxj.api.trade.vo.OrderListItemVO;
@@ -143,6 +144,35 @@ public class OrderServiceImpl implements IOrderService {
     }
 
     @Override
+    public PageVO<OrderListItemVO> pageAdminOrders(InnerOrderPageQueryDTO query) {
+        PageHelper.startPage(query.getPageNo(), query.getPageSize());
+        List<TradeOrder> list = orderMapper.selectList(
+                Wrappers.<TradeOrder>lambdaQuery()
+                        .eq(query.getStatus() != null, TradeOrder::getStatus, query.getStatus())
+                        .orderByDesc(TradeOrder::getCreateTime)
+        );
+        if (list == null || list.isEmpty()) {
+            return PageVO.empty();
+        }
+        long total = new PageInfo<>(list).getTotal();
+        List<Long> goodsIds = list.stream().map(TradeOrder::getGoodsId).distinct().toList();
+        Map<Long, String> titles = loadGoodsTitleMap(goodsIds);
+        Map<Long, String> covers = loadCoverMap(goodsIds);
+        List<OrderListItemVO> vos = new ArrayList<>();
+        for (TradeOrder o : list) {
+            OrderListItemVO vo = BeanUtil.copyProperties(o, OrderListItemVO.class);
+            vo.setOrderId(o.getOrderId() == null ? null : String.valueOf(o.getOrderId()));
+            vo.setGoodsId(o.getGoodsId() == null ? null : String.valueOf(o.getGoodsId()));
+            vo.setBuyerId(o.getBuyerId() == null ? null : String.valueOf(o.getBuyerId()));
+            vo.setSellerId(o.getSellerId() == null ? null : String.valueOf(o.getSellerId()));
+            vo.setGoodsTitle(titles.get(o.getGoodsId()));
+            vo.setCoverImage(covers.get(o.getGoodsId()));
+            vos.add(vo);
+        }
+        return PageVO.of(vos, total);
+    }
+
+    @Override
     public OrderDetailVO detail(long userId, Long orderId) {
         if (orderId == null) {
             throw new ServiceException(ResultCode.FAILED_PARAMS_VALIDATE);
@@ -154,6 +184,22 @@ public class OrderServiceImpl implements IOrderService {
         if (!Objects.equals(order.getBuyerId(), userId) && !Objects.equals(order.getSellerId(), userId)) {
             throw new ServiceException(ResultCode.FAILED_UNAUTHORIZED);
         }
+        return buildOrderDetailVo(order);
+    }
+
+    @Override
+    public OrderDetailVO detailAdmin(Long orderId) {
+        if (orderId == null) {
+            throw new ServiceException(ResultCode.FAILED_PARAMS_VALIDATE);
+        }
+        TradeOrder order = orderMapper.selectById(orderId);
+        if (order == null) {
+            throw new ServiceException(ResultCode.FAILED_NOT_EXISTS);
+        }
+        return buildOrderDetailVo(order);
+    }
+
+    private OrderDetailVO buildOrderDetailVo(TradeOrder order) {
         Goods g = goodsMapper.selectById(order.getGoodsId());
         if (g == null) {
             throw new ServiceException(ResultCode.FAILED_NOT_EXISTS);
