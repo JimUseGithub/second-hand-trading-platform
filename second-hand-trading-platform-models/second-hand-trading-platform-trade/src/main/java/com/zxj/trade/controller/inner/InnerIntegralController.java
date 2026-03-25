@@ -1,9 +1,18 @@
 package com.zxj.trade.controller.inner;
 
+import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.zxj.api.trade.dto.InnerIntegralBatchBalanceDTO;
 import com.zxj.api.trade.dto.InnerIntegralManualAdjustDTO;
+import com.zxj.api.trade.vo.IntegralBalanceVO;
+import com.zxj.api.trade.vo.IntegralRecordItemVO;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
 import com.zxj.common.core.enums.ResultCode;
+import com.zxj.trade.domain.integral.entity.IntegralRecord;
+import com.zxj.trade.domain.integral.entity.UserIntegral;
+import com.zxj.trade.mapper.integral.IntegralRecordMapper;
+import com.zxj.trade.mapper.integral.UserIntegralMapper;
 import com.zxj.trade.service.integral.IIntegralService;
 import com.zxj.trade.support.AdminAuthSupport;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,12 +22,19 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.zxj.trade.service.integral.IIntegralAccountService.MAX_RECORDS;
 
 @RestController
 @RequestMapping("/inner/integral")
@@ -29,6 +45,8 @@ public class InnerIntegralController {
 
     private final IIntegralService integralService;
     private final AdminAuthSupport adminAuthSupport;
+    private final UserIntegralMapper userIntegralMapper;
+    private final IntegralRecordMapper integralRecordMapper;
 
     @PostMapping("/certification/reward")
     @Operation(summary = "实名认证通过赠送初始积分（1000）")
@@ -44,5 +62,71 @@ public class InnerIntegralController {
         adminAuthSupport.assertAdmin();
         integralService.manualAdjust(dto.getUserId(), dto.getAmount(), dto.getRemark());
         return R.ok();
+    }
+
+    @PostMapping("/admin/balance/batch")
+    @Operation(summary = "管理端批量查询用户积分余额")
+    @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt", required = true, in = ParameterIn.HEADER)
+    public R<Map<String, IntegralBalanceVO>> batchBalance(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+                                                          @Valid @RequestBody InnerIntegralBatchBalanceDTO dto) {
+        adminAuthSupport.assertAdmin();
+        List<Long> userIds = dto.getUserIds();
+        Map<String, IntegralBalanceVO> result = new HashMap<>();
+        if (userIds == null || userIds.isEmpty()) {
+            return R.ok(result);
+        }
+        // default 0 for missing accounts
+        for (Long uid : userIds) {
+            if (uid == null) {
+                continue;
+            }
+            IntegralBalanceVO b = new IntegralBalanceVO();
+            b.setBalance(0);
+            b.setFrozenBalance(0);
+            result.put(String.valueOf(uid), b);
+        }
+        List<UserIntegral> rows = userIntegralMapper.selectList(
+                Wrappers.<UserIntegral>lambdaQuery().in(UserIntegral::getUserId, userIds)
+        );
+        if (rows != null) {
+            for (UserIntegral acc : rows) {
+                if (acc == null || acc.getUserId() == null) {
+                    continue;
+                }
+                IntegralBalanceVO b = new IntegralBalanceVO();
+                b.setBalance(acc.getBalance() == null ? 0 : acc.getBalance());
+                b.setFrozenBalance(acc.getFrozenBalance() == null ? 0 : acc.getFrozenBalance());
+                result.put(String.valueOf(acc.getUserId()), b);
+            }
+        }
+        return R.ok(result);
+    }
+
+    @GetMapping("/admin/records")
+    @Operation(summary = "管理端积分流水查询（按用户ID筛选）")
+    @Parameter(name = HttpConstants.AUTHENTICATION, description = "管理员 jwt", required = true, in = ParameterIn.HEADER)
+    public R<List<IntegralRecordItemVO>> adminRecords(@RequestHeader(HttpConstants.AUTHENTICATION) String token,
+                                                      @RequestParam Long userId,
+                                                      @RequestParam(required = false) Integer limit) {
+        adminAuthSupport.assertAdmin();
+        if (userId == null) {
+            return R.ok(List.of());
+        }
+        int lim = (limit == null || limit < 1) ? MAX_RECORDS : Math.min(limit, 500);
+        List<IntegralRecord> rows = integralRecordMapper.selectList(
+                Wrappers.<IntegralRecord>lambdaQuery()
+                        .eq(IntegralRecord::getUserId, userId)
+                        .orderByDesc(IntegralRecord::getCreateTime)
+                        .last("LIMIT " + lim)
+        );
+        if (rows == null || rows.isEmpty()) {
+            return R.ok(List.of());
+        }
+        List<IntegralRecordItemVO> vos = rows.stream().map(r -> {
+            IntegralRecordItemVO vo = BeanUtil.copyProperties(r, IntegralRecordItemVO.class);
+            vo.setId(r.getId() == null ? null : String.valueOf(r.getId()));
+            return vo;
+        }).toList();
+        return R.ok(vos);
     }
 }

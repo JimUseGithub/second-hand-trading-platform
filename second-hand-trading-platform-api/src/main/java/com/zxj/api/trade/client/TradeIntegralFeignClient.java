@@ -1,13 +1,20 @@
 package com.zxj.api.trade.client;
 
+import com.zxj.api.trade.dto.InnerIntegralBatchBalanceDTO;
 import com.zxj.api.trade.dto.InnerIntegralManualAdjustDTO;
+import com.zxj.api.trade.vo.IntegralBalanceVO;
+import com.zxj.api.trade.vo.IntegralRecordItemVO;
 import com.zxj.common.core.contains.HttpConstants;
 import com.zxj.common.core.domain.R;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * trade-service 积分内部接口（如 user-center 实名通过后赠送积分）。
@@ -22,4 +29,13 @@ public interface TradeIntegralFeignClient {
     @PostMapping("/admin/adjust")
     R<Void> manualAdjust(@RequestHeader(HttpConstants.AUTHENTICATION) String authorization,
                          @RequestBody InnerIntegralManualAdjustDTO dto);
+
+    @PostMapping("/admin/balance/batch")
+    R<Map<String, IntegralBalanceVO>> batchBalance(@RequestHeader(HttpConstants.AUTHENTICATION) String authorization,
+                                                   @RequestBody InnerIntegralBatchBalanceDTO dto);
+
+    @GetMapping("/admin/records")
+    R<List<IntegralRecordItemVO>> adminRecords(@RequestHeader(HttpConstants.AUTHENTICATION) String authorization,
+                                               @RequestParam("userId") Long userId,
+                                               @RequestParam(value = "limit", required = false) Integer limit);
 }

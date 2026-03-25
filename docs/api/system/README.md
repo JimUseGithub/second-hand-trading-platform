@@ -97,6 +97,8 @@ flowchart LR
 | 文档 | 方法 | 网关完整路径 | system 下游路径 |
 |------|------|----------------|-----------------|
 | [admin-integral-adjust.md](./admin-integral-adjust.md) | POST | `/api/system/integral/adjust` | `/integral/adjust` |
+| [admin-integral-user-list.md](./admin-integral-user-list.md) | GET | `/api/system/integral/user/list` | `/integral/user/list` |
+| [admin-integral-records.md](./admin-integral-records.md) | GET | `/api/system/integral/records` | `/integral/records` |
 
 ---
 
