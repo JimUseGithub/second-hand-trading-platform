@@ -11,6 +11,7 @@ import com.zxj.common.security.service.TokenService;
 import com.zxj.usercenter.domain.admin.dto.UserAdminQueryDTO;
 import com.zxj.usercenter.domain.admin.dto.UserCertificationAuditDTO;
 import com.zxj.usercenter.domain.admin.dto.UserStatusUpdateDTO;
+import com.zxj.api.user.vo.UserStatsOverviewVO;
 import com.zxj.usercenter.domain.admin.vo.UserAdminListVO;
 import com.zxj.usercenter.domain.admin.vo.UserCertificationVO;
 import com.zxj.usercenter.service.admin.IUserAdminService;
@@ -40,6 +41,14 @@ public class InnerUserAdminController {
 
     private final IUserAdminService userAdminService;
     private final TokenService tokenService;
+
+    @GetMapping("/stats/overview")
+    @Operation(summary = "数据统计概览（用户数）")
+    @Parameter(name = HttpConstants.AUTHENTICATION, description = "jwt token", required = true, in = ParameterIn.HEADER)
+    public R<UserStatsOverviewVO> statsOverview(@RequestHeader(HttpConstants.AUTHENTICATION) String token) {
+        assertAdmin(token);
+        return R.ok(userAdminService.statsOverview());
+    }
 
     @GetMapping("/page")
     @Operation(summary = "用户分页列表")

@@ -6,6 +6,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
 import com.zxj.api.trade.client.TradeIntegralFeignClient;
+import com.zxj.api.user.vo.UserStatsOverviewVO;
 import com.zxj.common.core.domain.R;
 import com.zxj.common.core.domain.vo.PageVO;
 import com.zxj.common.core.enums.ResultCode;
@@ -37,6 +38,14 @@ public class UserAdminServiceImpl implements IUserAdminService {
     private final UserMapper userMapper;
     private final UserCertificationMapper userCertificationMapper;
     private final TradeIntegralFeignClient tradeIntegralFeignClient;
+
+    @Override
+    public UserStatsOverviewVO statsOverview() {
+        long total = userMapper.selectCount(null);
+        UserStatsOverviewVO vo = new UserStatsOverviewVO();
+        vo.setUserTotal(String.valueOf(total));
+        return vo;
+    }
 
     @Override
     public PageVO<UserAdminListVO> page(UserAdminQueryDTO queryDTO) {

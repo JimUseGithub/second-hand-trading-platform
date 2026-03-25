@@ -8,7 +8,7 @@
 |------|------|
 | 服务 | `second-hand-trading-platform-system`（默认端口 **9201**，见 `bootstrap.yaml`） |
 | 网关前缀 | `/api/system/` |
-| 路由裁剪 | 推荐 `StripPrefix=3`，裁剪 `/api/system` 后，下游 system 实际路径为 `/goods-category/**`、`/goods/**` |
+| 路由裁剪 | 推荐 `StripPrefix=2`，裁剪 `/api/system` 后，下游 system 实际路径为 `/sys-user/**`、`/goods-category/**`、`/goods/**`、`/dashboard/**` 等（以网关配置为准） |
 | 鉴权 | **管理员** JWT；请求头 `Authorization: Bearer {token}` |
 | 网关行为 | 路径含 `system` 时，网关要求 token 对应身份为 **管理员**（见 `AuthFilter`） |
 | 统一响应 | `R<T>`，与 trade 一致（见 [trade/README.md](../trade/README.md#11-通用响应结构-rt)） |
@@ -70,6 +70,12 @@ flowchart LR
 | [admin-goods-delete.md](./admin-goods-delete.md) | DELETE | `/api/system/goods/delete` | `/goods/delete` |
 | [admin-goods-status.md](./admin-goods-status.md) | PUT | `/api/system/goods/status` | `/goods/status` |
 
+### 2.3 数据概览 `/api/system/dashboard/**`
+
+| 文档 | 方法 | 网关完整路径 | system 下游路径 |
+|------|------|----------------|-----------------|
+| [admin-dashboard-overview.md](./admin-dashboard-overview.md) | GET | `/api/system/dashboard/overview` | `/dashboard/overview` |
+
 ---
 
 ## 3. 关联代码
@@ -77,7 +83,8 @@ flowchart LR
 - 管理员账号：[SysUserController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/sysuser/SysUserController.java)
 - 分类：[AdminGoodsCategoryController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsCategoryController.java)
 - 商品：[AdminGoodsController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminGoodsController.java)
-- 转发封装：[TradeServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeServiceClient.java)（内部使用 `com.zxj.api.trade.client.*` Feign 客户端）
+- 数据概览：[AdminDashboardController.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminDashboardController.java)、[AdminDashboardService.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/service/dashboard/AdminDashboardService.java)
+- 转发封装：[TradeServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeServiceClient.java)、[UserCenterServiceClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/user/UserCenterServiceClient.java)、[TradeStatsClient.java](../../../second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/integration/trade/TradeStatsClient.java)（Feign：`com.zxj.api.trade.client.*`、`com.zxj.api.user.client.*`）
 - 跨服务契约与 DTO：[second-hand-trading-platform-api](../../../second-hand-trading-platform-api/)
 
 ---
@@ -88,7 +95,7 @@ flowchart LR
 
 1. 先 **管理员登录** system：`POST /api/system/sys-user/login`，取得 `token`。
 2. 调用本目录各接口时携带 `Authorization: Bearer {token}`。
-3. 确保 **trade-service** 已在 **Nacos** 注册且网络可达（Feign 按服务名解析）。
+3. 确保 **trade-service**、**user-service** 已在 **Nacos** 注册且网络可达（数据概览会同时调用二者）。
 4. 若返回 `2000` 或连接异常，优先检查 trade 是否存活、网络与配置。
 
 更完整的端到端测试方案见 [trade/README.md §4](../trade/README.md#4-接口测试方案)。

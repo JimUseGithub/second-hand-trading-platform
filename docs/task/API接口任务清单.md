@@ -25,6 +25,9 @@
 代码：[SysUserController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/sysuser/SysUserController.java)
 - 服务探活：`GET /api/system/hello`（下游：`/hello`）  
 代码：[HelloController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/test/HelloController.java)
+- 数据概览：`GET /api/system/dashboard/overview`（下游：`/dashboard/overview`；聚合 user-service、trade-service）  
+代码：[AdminDashboardController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminDashboardController.java)  
+文档：[admin-dashboard-overview.md](../api/system/admin-dashboard-overview.md)
 
 ### 1.2 UserCenterService（网关前缀 `/api/friend/user/`）
 
@@ -51,6 +54,7 @@
   - 用户状态更新：`PUT /inner/user/status`
   - 实名认证详情（按 userId）：`GET /inner/user/certification/{userId}`
   - 实名认证审核：`PUT /inner/user/certification/audit`（通过后触发 trade-service 赠送 1000 积分）
+  - 数据统计（用户数）：`GET /inner/user/stats/overview`
   - 代码：[InnerUserAdminController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-user-center/src/main/java/com/zxj/usercenter/controller/inner/InnerUserAdminController.java)
 - 实名认证校验（内部，供 trade 调用）
   - 校验用户状态 + 实名认证：`GET /inner/certification/validate`
@@ -81,6 +85,8 @@
   代码：[IntegralController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/integral/IntegralController.java)
 - 订单校验（内部，供 user-service 评价前校验）：`GET /inner/order/validate-credit`  
   代码：[InnerOrderController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerOrderController.java)
+- 数据统计（内部，供 system-service 概览）：`GET /inner/stats/overview`  
+  代码：[InnerStatsController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-trade/src/main/java/com/zxj/trade/controller/inner/InnerStatsController.java)
 
 ## 2. 待实现接口（建议按优先级推进）
 
@@ -115,7 +121,8 @@
 
 ### 2.3 P2（最后实现：SystemService 对外管理接口聚合）
 
-- SystemService：数据概览（用户数、商品数、订单数、积分流水概览）
+- [x] SystemService：数据概览（用户数、商品数、订单数、积分流水概览）  
+  网关：`GET /api/system/dashboard/overview`；代码：[AdminDashboardController](file:///c:/Users/23062/IdeaProjects/second-hand-trading-platform/second-hand-trading-platform-models/second-hand-trading-platform-system/src/main/java/com/zxj/system/controller/admin/AdminDashboardController.java)
 - SystemService：用户管理（对外接口；内部调用 user-service `/inner/user/**`）
   - 用户列表查询
   - 账号禁用/启用
