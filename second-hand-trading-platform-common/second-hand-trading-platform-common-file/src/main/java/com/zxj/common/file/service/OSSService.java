@@ -1,7 +1,6 @@
 package com.zxj.common.file.service;
 
 import cn.hutool.core.exceptions.ExceptionUtil;
-import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.lang.ObjectId;
 import cn.hutool.core.util.StrUtil;
 import com.aliyun.oss.OSSClient;
@@ -143,10 +142,30 @@ public class OSSService {
             // 上传失败
             ossResult.setSuccess(false);
         } else {
-            // 上传成功
+            // 上传成功：返回与落库一致的完整 URL（downloadUrl + 对象 key）
             ossResult.setSuccess(true);
-            ossResult.setName(FileUtil.getName(key));
+            String fullUrl = buildPublicUrl(key);
+            ossResult.setName(fullUrl);
+            ossResult.setUrl(fullUrl);
         }
         return ossResult;
+    }
+
+    /**
+     * 拼接对外访问地址：{@link OSSProperties#getDownloadUrl()} + 对象 key，自动处理多余斜杠。
+     */
+    private String buildPublicUrl(String objectKey) {
+        if (StrUtil.isBlank(objectKey)) {
+            return StrUtil.emptyToDefault(StrUtil.trim(prop.getDownloadUrl()), "");
+        }
+        String base = StrUtil.nullToEmpty(prop.getDownloadUrl()).trim();
+        String key = objectKey.startsWith("/") ? objectKey.substring(1) : objectKey;
+        if (StrUtil.isBlank(base)) {
+            return key;
+        }
+        if (base.endsWith("/")) {
+            return base + key;
+        }
+        return base + "/" + key;
     }
 }

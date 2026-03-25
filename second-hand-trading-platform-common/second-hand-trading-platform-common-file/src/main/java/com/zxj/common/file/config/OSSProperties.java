@@ -25,4 +25,6 @@ public class OSSProperties {
      * 路径前缀，加在 endPoint 之后
      */
     private String pathPrefix;  //ojtest
+
+    private String downloadUrl; // https://zxj-aliyun-image.oss-cn-beijing.aliyuncs.com/second_hand_trade/
 }

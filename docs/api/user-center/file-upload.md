@@ -28,7 +28,8 @@
 
 | 字段路径 | 类型 | 说明 |
 |----------|------|------|
-| data.name | string | 文件唯一标识 / OSS 对象路径 |
+| data.name | string | **完整图片 URL**（`file.oss.downloadUrl` + OSS 对象 key），可直接写入头像、商品图等字段 |
+| data.url | string | 与 `name` 相同，任选其一 |
 | data.success | boolean | 是否成功 |
 
 常见错误码：`3401` 上传失败；`3402` 当日数量超限；`3001` 未授权（以 `ResultCode` 为准）。
@@ -40,7 +41,8 @@
   "code": 1000,
   "msg": "操作成功",
   "data": {
-    "name": "file/ojtest/656f6f4a5b1146b2b9e6b37f0c2c9b8a.png",
+    "name": "https://example-bucket.oss-cn-beijing.aliyuncs.com/second_hand_trade/656f6f4a5b1146b2b9e6b37f0c2c9b8a.png",
+    "url": "https://example-bucket.oss-cn-beijing.aliyuncs.com/second_hand_trade/656f6f4a5b1146b2b9e6b37f0c2c9b8a.png",
     "success": true
   }
 }

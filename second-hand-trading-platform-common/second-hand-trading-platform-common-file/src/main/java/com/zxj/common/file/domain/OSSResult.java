@@ -13,10 +13,16 @@ import lombok.Setter;
 public class OSSResult {
 
     /**
-     * 文件唯一标识
+     * 可持久化到业务的完整访问 URL（已含 {@code file.oss.downloadUrl} 前缀），前端可直接存入头像、封面等字段。
      */
-    @Schema(description = "文件唯一标识")
+    @Schema(description = "完整图片 URL（含 OSS 访问前缀），可直接落库")
     private String name;
+
+    /**
+     * 与 {@link #name} 相同，便于语义区分；任选其一即可。
+     */
+    @Schema(description = "完整图片 URL，与 name 一致")
+    private String url;
 
     /**
      * 对象状态：true成功，false失败
