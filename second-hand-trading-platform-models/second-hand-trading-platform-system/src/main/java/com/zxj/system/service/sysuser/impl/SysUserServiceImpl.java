@@ -71,7 +71,8 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
                 secret, // 密钥
                 UserIdentity.ADMIN.getValue(), // 用户身份
                 sysUser.getNickName(), // 用户昵称
-                null); // 用户头像URL, 管理员无头像
+                null, // 用户头像URL, 管理员无头像
+                null); // status: 管理员不适用
 
         if (StrUtil.isBlank(token)) {
             log.error("生成 token 失败，userAccount:{}", loginDTO.getUserAccount());

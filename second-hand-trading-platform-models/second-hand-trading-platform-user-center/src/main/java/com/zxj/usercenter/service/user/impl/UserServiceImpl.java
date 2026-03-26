@@ -59,7 +59,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
                 secret,
                 UserIdentity.ORDINARY.getValue(),
                 user.getName(),
-                null);
+                null,
+                user.getStatus());
 
         if (StrUtil.isBlank(token)) {
             log.error("生成token失败，userId:{}", user.getUserId());

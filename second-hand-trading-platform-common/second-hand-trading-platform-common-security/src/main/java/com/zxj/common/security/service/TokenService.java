@@ -35,9 +35,10 @@ public class TokenService {
      * @param identity 用户身份 1：普通用户 2：管理员用户
      * @param nickName 用户昵称
      * @param headImage 头像URL
+     * @param status 账号状态：0-禁用，1-正常（普通用户）；管理员可传 null
      * @return 返回生成的 jwt token
      */
-    public String createToken(Long userId, String secret, Integer identity, String nickName, String headImage) {
+    public String createToken(Long userId, String secret, Integer identity, String nickName, String headImage, Integer status) {
         // 1. 生成 jwt token
         // 构建jwt的payload
         Map<String, Object> claims = new HashMap<>();
@@ -47,25 +48,29 @@ public class TokenService {
         // 生成token
         String token = JwtUtils.createToken(claims, secret);
         // 2. 第三方机制中存储敏感的信息, 将用户敏感信息缓存到redis中
-        this.saveLoginUserCache(identity, nickName, headImage, userKey);
+        this.saveLoginUserCache(userId, identity, nickName, headImage, userKey, status);
         // 3. 返回token
         return token;
     }
 
     /**
      * 保存登录用户信息到缓存中
+     * @param userId 用户ID
      * @param identity 用户身份 1：普通用户 2：管理员用户
      * @param nickName 用户昵称
      * @param headImage 头像URL
      * @param userKey 生成的uuid 作为用户的唯一标识
+     * @param status 账号状态
      */
-    private void saveLoginUserCache(Integer identity, String nickName, String headImage, String userKey) {
+    private void saveLoginUserCache(Long userId, Integer identity, String nickName, String headImage, String userKey, Integer status) {
         // 2.1 生成 key 值
         String cacheTokenKey = this.getCacheTokenKeyByUserKey(userKey);
         // 2.2 生成 value 值
         LoginUserCache loginUserCache = LoginUserCache.builder()
+                .userId(userId == null ? null : String.valueOf(userId))
                 .nickName(nickName) // 用户昵称
                 .identity(identity) // 用户身份 1：普通用户 2：管理员用户
+                .status(status)
                 .headImage(headImage) // 头像URL
                 .userKey(userKey) // 生成的uuid 作为用户的唯一标识
                 .build();
