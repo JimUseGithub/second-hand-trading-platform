@@ -125,7 +125,9 @@ public class OrderServiceImpl implements IOrderService {
         if (list == null || list.isEmpty()) {
             return PageVO.empty();
         }
-        long total = new PageInfo<>(list).getTotal();
+        PageInfo<TradeOrder> pi = new PageInfo<>(list);
+        long total = pi.getTotal();
+        int pageSize = pi.getPageSize();
         List<Long> goodsIds = list.stream().map(TradeOrder::getGoodsId).distinct().toList();
         Map<Long, String> titles = loadGoodsTitleMap(goodsIds);
         Map<Long, String> covers = loadCoverMap(goodsIds);
@@ -140,7 +142,7 @@ public class OrderServiceImpl implements IOrderService {
             vo.setCoverImage(covers.get(o.getGoodsId()));
             vos.add(vo);
         }
-        return PageVO.of(vos, total);
+        return PageVO.of(vos, total, pageSize);
     }
 
     @Override
@@ -154,7 +156,9 @@ public class OrderServiceImpl implements IOrderService {
         if (list == null || list.isEmpty()) {
             return PageVO.empty();
         }
-        long total = new PageInfo<>(list).getTotal();
+        PageInfo<TradeOrder> pi = new PageInfo<>(list);
+        long total = pi.getTotal();
+        int pageSize = pi.getPageSize();
         List<Long> goodsIds = list.stream().map(TradeOrder::getGoodsId).distinct().toList();
         Map<Long, String> titles = loadGoodsTitleMap(goodsIds);
         Map<Long, String> covers = loadCoverMap(goodsIds);
@@ -169,7 +173,7 @@ public class OrderServiceImpl implements IOrderService {
             vo.setCoverImage(covers.get(o.getGoodsId()));
             vos.add(vo);
         }
-        return PageVO.of(vos, total);
+        return PageVO.of(vos, total, pageSize);
     }
 
     @Override

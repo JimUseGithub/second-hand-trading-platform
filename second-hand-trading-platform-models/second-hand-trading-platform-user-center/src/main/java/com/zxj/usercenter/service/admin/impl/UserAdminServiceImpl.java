@@ -5,6 +5,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import com.zxj.api.trade.client.TradeIntegralFeignClient;
 import com.zxj.api.user.vo.UserStatsOverviewVO;
 import com.zxj.common.core.domain.R;
@@ -63,6 +64,10 @@ public class UserAdminServiceImpl implements IUserAdminService {
             return PageVO.empty();
         }
 
+        PageInfo<User> pageInfo = new PageInfo<>(users);
+        long total = pageInfo.getTotal();
+        int pageSize = pageInfo.getPageSize();
+
         List<Long> userIds = users.stream().map(User::getUserId).toList();
         List<UserCertification> certifications = userCertificationMapper.selectList(
                 Wrappers.<UserCertification>lambdaQuery()
@@ -80,7 +85,7 @@ public class UserAdminServiceImpl implements IUserAdminService {
             return vo;
         }).toList();
 
-        return PageVO.of(list);
+        return PageVO.of(list, total, pageSize);
     }
 
     @Override

@@ -371,7 +371,9 @@ public class GoodsServiceImpl implements IGoodsService {
         if (list == null || list.isEmpty()) {
             return PageVO.empty();
         }
-        long total = new PageInfo<>(list).getTotal();
+        PageInfo<Goods> pi = new PageInfo<>(list);
+        long total = pi.getTotal();
+        int pageSize = pi.getPageSize();
         List<Long> ids = list.stream().map(Goods::getGoodsId).toList();
         Map<Long, String> covers = loadCoverMap(ids);
         Map<Long, String> catNames = loadCategoryNameMap(
@@ -386,7 +388,7 @@ public class GoodsServiceImpl implements IGoodsService {
             vo.setCoverImage(covers.get(g.getGoodsId()));
             vos.add(vo);
         }
-        return PageVO.of(vos, total);
+        return PageVO.of(vos, total, pageSize);
     }
 
     private Map<Long, String> loadCoverMap(List<Long> goodsIds) {

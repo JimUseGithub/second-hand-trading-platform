@@ -119,12 +119,14 @@ public class InnerIntegralController {
         if (rows == null || rows.isEmpty()) {
             return R.ok(PageVO.empty());
         }
-        long total = new PageInfo<>(rows).getTotal();
+        PageInfo<IntegralRecord> pi = new PageInfo<>(rows);
+        long total = pi.getTotal();
+        int pageSize = pi.getPageSize();
         List<IntegralRecordItemVO> vos = rows.stream().map(r -> {
             IntegralRecordItemVO vo = BeanUtil.copyProperties(r, IntegralRecordItemVO.class);
             vo.setId(r.getId() == null ? null : String.valueOf(r.getId()));
             return vo;
         }).toList();
-        return R.ok(PageVO.of(vos, total));
+        return R.ok(PageVO.of(vos, total, pageSize));
     }
 }

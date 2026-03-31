@@ -1,7 +1,7 @@
 package com.zxj.common.core.domain.vo;
 
 import cn.hutool.core.collection.CollUtil;
-import com.github.pagehelper.PageInfo;
+import com.zxj.common.core.domain.qo.PageQuery;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -42,19 +42,15 @@ public class PageVO<T> {
     }
 
     /**
-     * 封装分页数据
-     * @param list 列表数据
-     * @return PageVO
-     * @param <T> 列表元素数据类型
+     * 封装分页数据。{@code total} 为符合查询条件的总记录数（与 pageNum 无关）；{@code pages = ceil(total / pageSize)}。
+     *
+     * @param list     当前页列表（可与 mapper 原始 Page 类型不同，但 total/pageSize 须来自 PageHelper 分页结果）
+     * @param total    总条数
+     * @param pageSize 每页条数（须与本次分页查询一致）
      */
-    public  static <T> PageVO<T> of(List<T> list) {
-        long total = new PageInfo<>(list).getTotal();
-        Long pages = list.isEmpty() ? 0 : total / list.size() + (total % list.size() == 0 ? 0 : 1);
-        return new PageVO<>(String.valueOf(total), String.valueOf(pages), list);
-    }
-
-    public static <T> PageVO<T> of(List<T> list, Long total) {
-        Long pages = list.isEmpty() ? 0 : total / list.size() + (total % list.size() == 0 ? 0 : 1);
+    public static <T> PageVO<T> of(List<T> list, long total, int pageSize) {
+        int ps = pageSize < 1 ? PageQuery.DEFAULT_PAGE_SIZE : pageSize;
+        long pages = total <= 0 ? 0 : (total + ps - 1) / ps;
         return new PageVO<>(String.valueOf(total), String.valueOf(pages), list);
     }
 }
