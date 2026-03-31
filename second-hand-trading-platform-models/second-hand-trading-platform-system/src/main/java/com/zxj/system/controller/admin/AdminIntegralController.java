@@ -77,7 +77,8 @@ public class AdminIntegralController {
         PageVO<UserAdminListVO> userPage = usersResp.getData();
         List<UserAdminListVO> users = userPage.getList();
         if (users == null || users.isEmpty()) {
-            return R.ok(PageVO.empty());
+            // 保留 user-service 的 total/pages（含「无数据」与「页码超出」）
+            return R.ok(new PageVO<>(userPage.getTotal(), userPage.getPages(), Collections.emptyList()));
         }
         List<Long> userIds = new ArrayList<>();
         for (UserAdminListVO u : users) {

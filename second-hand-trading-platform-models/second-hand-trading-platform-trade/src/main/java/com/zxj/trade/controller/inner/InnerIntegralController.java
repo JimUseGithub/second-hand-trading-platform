@@ -34,6 +34,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -116,12 +117,15 @@ public class InnerIntegralController {
                         .eq(IntegralRecord::getUserId, query.getUserId())
                         .orderByDesc(IntegralRecord::getCreateTime)
         );
-        if (rows == null || rows.isEmpty()) {
-            return R.ok(PageVO.empty());
-        }
         PageInfo<IntegralRecord> pi = new PageInfo<>(rows);
         long total = pi.getTotal();
         int pageSize = pi.getPageSize();
+        if (total <= 0) {
+            return R.ok(PageVO.empty());
+        }
+        if (rows == null || rows.isEmpty()) {
+            return R.ok(PageVO.of(Collections.emptyList(), total, pageSize));
+        }
         List<IntegralRecordItemVO> vos = rows.stream().map(r -> {
             IntegralRecordItemVO vo = BeanUtil.copyProperties(r, IntegralRecordItemVO.class);
             vo.setId(r.getId() == null ? null : String.valueOf(r.getId()));

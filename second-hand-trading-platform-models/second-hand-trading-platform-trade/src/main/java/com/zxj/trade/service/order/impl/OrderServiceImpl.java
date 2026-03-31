@@ -35,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -122,12 +123,15 @@ public class OrderServiceImpl implements IOrderService {
                             .orderByDesc(TradeOrder::getCreateTime)
             );
         }
-        if (list == null || list.isEmpty()) {
-            return PageVO.empty();
-        }
         PageInfo<TradeOrder> pi = new PageInfo<>(list);
         long total = pi.getTotal();
         int pageSize = pi.getPageSize();
+        if (total <= 0) {
+            return PageVO.empty();
+        }
+        if (list == null || list.isEmpty()) {
+            return PageVO.of(Collections.emptyList(), total, pageSize);
+        }
         List<Long> goodsIds = list.stream().map(TradeOrder::getGoodsId).distinct().toList();
         Map<Long, String> titles = loadGoodsTitleMap(goodsIds);
         Map<Long, String> covers = loadCoverMap(goodsIds);
@@ -153,12 +157,15 @@ public class OrderServiceImpl implements IOrderService {
                         .eq(query.getStatus() != null, TradeOrder::getStatus, query.getStatus())
                         .orderByDesc(TradeOrder::getCreateTime)
         );
-        if (list == null || list.isEmpty()) {
-            return PageVO.empty();
-        }
         PageInfo<TradeOrder> pi = new PageInfo<>(list);
         long total = pi.getTotal();
         int pageSize = pi.getPageSize();
+        if (total <= 0) {
+            return PageVO.empty();
+        }
+        if (list == null || list.isEmpty()) {
+            return PageVO.of(Collections.emptyList(), total, pageSize);
+        }
         List<Long> goodsIds = list.stream().map(TradeOrder::getGoodsId).distinct().toList();
         Map<Long, String> titles = loadGoodsTitleMap(goodsIds);
         Map<Long, String> covers = loadCoverMap(goodsIds);

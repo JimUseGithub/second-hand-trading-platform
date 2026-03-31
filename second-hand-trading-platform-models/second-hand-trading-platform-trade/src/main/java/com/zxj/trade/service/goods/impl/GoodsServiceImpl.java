@@ -32,6 +32,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -368,12 +369,15 @@ public class GoodsServiceImpl implements IGoodsService {
     }
 
     private PageVO<GoodsListItemVO> toPageVo(List<Goods> list) {
-        if (list == null || list.isEmpty()) {
-            return PageVO.empty();
-        }
         PageInfo<Goods> pi = new PageInfo<>(list);
         long total = pi.getTotal();
         int pageSize = pi.getPageSize();
+        if (total <= 0) {
+            return PageVO.empty();
+        }
+        if (list == null || list.isEmpty()) {
+            return PageVO.of(Collections.emptyList(), total, pageSize);
+        }
         List<Long> ids = list.stream().map(Goods::getGoodsId).toList();
         Map<Long, String> covers = loadCoverMap(ids);
         Map<Long, String> catNames = loadCategoryNameMap(

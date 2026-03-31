@@ -28,6 +28,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -60,13 +61,15 @@ public class UserAdminServiceImpl implements IUserAdminService {
                         .orderByDesc(User::getCreateTime)
         );
 
-        if (CollUtil.isEmpty(users)) {
-            return PageVO.empty();
-        }
-
         PageInfo<User> pageInfo = new PageInfo<>(users);
         long total = pageInfo.getTotal();
         int pageSize = pageInfo.getPageSize();
+        if (total <= 0) {
+            return PageVO.empty();
+        }
+        if (CollUtil.isEmpty(users)) {
+            return PageVO.of(Collections.emptyList(), total, pageSize);
+        }
 
         List<Long> userIds = users.stream().map(User::getUserId).toList();
         List<UserCertification> certifications = userCertificationMapper.selectList(
